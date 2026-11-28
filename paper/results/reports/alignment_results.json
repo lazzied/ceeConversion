@@ -2,6 +2,9 @@
   {
     "ocr_question": 1,
     "reference_question": 1,
+    "ocr_question_number": 1,
+    "reference_question_number": 1,
+    "question_number_match": true,
     "ocr_ordinal": 1,
     "reference_ordinal": 1,
     "similarity": 1.0,
@@ -21,6 +24,9 @@
   {
     "ocr_question": 2,
     "reference_question": 2,
+    "ocr_question_number": 2,
+    "reference_question_number": 2,
+    "question_number_match": true,
     "ocr_ordinal": 2,
     "reference_ordinal": 2,
     "similarity": 1.0,
@@ -40,6 +46,9 @@
   {
     "ocr_question": 3,
     "reference_question": 3,
+    "ocr_question_number": 3,
+    "reference_question_number": 3,
+    "question_number_match": true,
     "ocr_ordinal": 3,
     "reference_ordinal": 3,
     "similarity": 0.8835,
@@ -59,6 +68,9 @@
   {
     "ocr_question": 4,
     "reference_question": 4,
+    "ocr_question_number": 4,
+    "reference_question_number": 4,
+    "question_number_match": true,
     "ocr_ordinal": 4,
     "reference_ordinal": 4,
     "similarity": 1.0,
@@ -78,6 +90,9 @@
   {
     "ocr_question": 5,
     "reference_question": 5,
+    "ocr_question_number": 5,
+    "reference_question_number": 5,
+    "question_number_match": true,
     "ocr_ordinal": 5,
     "reference_ordinal": 5,
     "similarity": 0.9931,
@@ -97,6 +112,9 @@
   {
     "ocr_question": 6,
     "reference_question": 6,
+    "ocr_question_number": 6,
+    "reference_question_number": 6,
+    "question_number_match": true,
     "ocr_ordinal": 6,
     "reference_ordinal": 6,
     "similarity": 0.9959,
@@ -116,6 +134,9 @@
   {
     "ocr_question": 7,
     "reference_question": 7,
+    "ocr_question_number": 7,
+    "reference_question_number": 7,
+    "question_number_match": true,
     "ocr_ordinal": 7,
     "reference_ordinal": 7,
     "similarity": 1.0,
@@ -135,6 +156,9 @@
   {
     "ocr_question": 3,
     "reference_question": 8,
+    "ocr_question_number": 3,
+    "reference_question_number": 8,
+    "question_number_match": false,
     "ocr_ordinal": 8,
     "reference_ordinal": 8,
     "similarity": 0.7875,
@@ -155,6 +179,9 @@
   {
     "ocr_question": 9,
     "reference_question": 9,
+    "ocr_question_number": 9,
+    "reference_question_number": 9,
+    "question_number_match": true,
     "ocr_ordinal": 9,
     "reference_ordinal": 9,
     "similarity": 0.9528,
@@ -174,6 +201,9 @@
   {
     "ocr_question": 10,
     "reference_question": 10,
+    "ocr_question_number": 10,
+    "reference_question_number": 10,
+    "question_number_match": true,
     "ocr_ordinal": 10,
     "reference_ordinal": 10,
     "similarity": 1.0,
@@ -193,6 +223,9 @@
   {
     "ocr_question": 11,
     "reference_question": 11,
+    "ocr_question_number": 11,
+    "reference_question_number": 11,
+    "question_number_match": true,
     "ocr_ordinal": 11,
     "reference_ordinal": 11,
     "similarity": 0.9926,
@@ -212,6 +245,9 @@
   {
     "ocr_question": 12,
     "reference_question": 12,
+    "ocr_question_number": 12,
+    "reference_question_number": 12,
+    "question_number_match": true,
     "ocr_ordinal": 12,
     "reference_ordinal": 12,
     "similarity": 0.9701,
@@ -231,6 +267,9 @@
   {
     "ocr_question": 13,
     "reference_question": 13,
+    "ocr_question_number": 13,
+    "reference_question_number": 13,
+    "question_number_match": true,
     "ocr_ordinal": 13,
     "reference_ordinal": 13,
     "similarity": 1.0,
@@ -245,6 +284,9 @@
   {
     "ocr_question": 14,
     "reference_question": 14,
+    "ocr_question_number": 14,
+    "reference_question_number": 14,
+    "question_number_match": true,
     "ocr_ordinal": 14,
     "reference_ordinal": 14,
     "similarity": 1.0,
@@ -259,6 +301,9 @@
   {
     "ocr_question": 15,
     "reference_question": 15,
+    "ocr_question_number": 15,
+    "reference_question_number": 15,
+    "question_number_match": true,
     "ocr_ordinal": 15,
     "reference_ordinal": 15,
     "similarity": 1.0,
@@ -273,6 +318,9 @@
   {
     "ocr_question": 16,
     "reference_question": 16,
+    "ocr_question_number": 16,
+    "reference_question_number": 16,
+    "question_number_match": true,
     "ocr_ordinal": 16,
     "reference_ordinal": 16,
     "similarity": 0.9844,
@@ -287,6 +335,9 @@
   {
     "ocr_question": 17,
     "reference_question": 17,
+    "ocr_question_number": 17,
+    "reference_question_number": 17,
+    "question_number_match": true,
     "ocr_ordinal": 17,
     "reference_ordinal": 17,
     "similarity": 0.9845,
@@ -306,6 +357,9 @@
   {
     "ocr_question": 18,
     "reference_question": 18,
+    "ocr_question_number": 18,
+    "reference_question_number": 18,
+    "question_number_match": true,
     "ocr_ordinal": 18,
     "reference_ordinal": 18,
     "similarity": 0.9068,
@@ -328,6 +382,9 @@
   {
     "ocr_question": 19,
     "reference_question": 19,
+    "ocr_question_number": 19,
+    "reference_question_number": 19,
+    "question_number_match": true,
     "ocr_ordinal": 19,
     "reference_ordinal": 19,
     "similarity": 0.8712,
@@ -348,6 +405,9 @@
   {
     "ocr_question": 20,
     "reference_question": 20,
+    "ocr_question_number": 20,
+    "reference_question_number": 20,
+    "question_number_match": true,
     "ocr_ordinal": 20,
     "reference_ordinal": 20,
     "similarity": 1.0,
@@ -366,6 +426,9 @@
   {
     "ocr_question": 21,
     "reference_question": 21,
+    "ocr_question_number": 21,
+    "reference_question_number": 21,
+    "question_number_match": true,
     "ocr_ordinal": 21,
     "reference_ordinal": 21,
     "similarity": 0.9117,
@@ -384,6 +447,9 @@
   {
     "ocr_question": 22,
     "reference_question": 22,
+    "ocr_question_number": 22,
+    "reference_question_number": 22,
+    "question_number_match": true,
     "ocr_ordinal": 22,
     "reference_ordinal": 22,
     "similarity": 0.9185,
@@ -402,6 +468,9 @@
   {
     "ocr_question": 23,
     "reference_question": 23,
+    "ocr_question_number": 23,
+    "reference_question_number": 23,
+    "question_number_match": true,
     "ocr_ordinal": 23,
     "reference_ordinal": 23,
     "similarity": 0.9758,

@@ -4,13 +4,18 @@ from __future__ import annotations
 
 import argparse
 import logging
+import sys
 from pathlib import Path
 from typing import Any
 
 import yaml
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from structural_fixes.client import process
-from structural_fixes.normalization import normalize_markdown
+from paper.normalization import normalize_markdown
 from structural_fixes.prompts import metadata_prompt, numbers_prompt
 from structural_fixes.utils import split_exam
 

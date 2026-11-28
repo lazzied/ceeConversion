@@ -16,7 +16,7 @@
         "insertion": 146,
         "substitution": 122
       },
-      "unaligned_unit_rows": 73,
+      "unaligned_unit_rows": 51,
       "errors_by_language_or_content_class": {
         "cjk_text": {
           "deletion": 13,
@@ -118,6 +118,11 @@
           ],
           "alignment_rows": [
             {
+              "ocr_unit_id": "s1.q1.eq2",
+              "gold_unit_id": "s1.q1.eq3",
+              "operation": "match"
+            },
+            {
               "ocr_unit_id": null,
               "gold_unit_id": "s1.q1.eq1",
               "operation": "gold_only"
@@ -131,11 +136,6 @@
               "ocr_unit_id": null,
               "gold_unit_id": "s1.q1.eq4",
               "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": "s1.q1.eq2",
-              "gold_unit_id": "s1.q1.eq3",
-              "operation": "match"
             }
           ],
           "requires_review": true
@@ -162,17 +162,17 @@
             },
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q2.eq4",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
               "gold_unit_id": "s1.q2.eq2",
               "operation": "gold_only"
             },
             {
               "ocr_unit_id": null,
               "gold_unit_id": "s1.q2.eq3",
+              "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": null,
+              "gold_unit_id": "s1.q2.eq4",
               "operation": "gold_only"
             }
           ],
@@ -197,17 +197,17 @@
           "alignment_rows": [
             {
               "ocr_unit_id": null,
+              "gold_unit_id": "s1.q3.eq4",
+              "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": null,
               "gold_unit_id": "s1.q3.eq2",
               "operation": "gold_only"
             },
             {
               "ocr_unit_id": null,
               "gold_unit_id": "s1.q3.eq3",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
-              "gold_unit_id": "s1.q3.eq4",
               "operation": "gold_only"
             },
             {
@@ -242,6 +242,11 @@
           "alignment_rows": [
             {
               "ocr_unit_id": null,
+              "gold_unit_id": "s1.q4.eq2",
+              "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": null,
               "gold_unit_id": "s1.q4.eq1",
               "operation": "gold_only"
             },
@@ -253,11 +258,6 @@
             {
               "ocr_unit_id": null,
               "gold_unit_id": "s1.q4.eq4",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
-              "gold_unit_id": "s1.q4.eq2",
               "operation": "gold_only"
             },
             {
@@ -287,13 +287,8 @@
           "alignment_rows": [
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q5.eq1",
+              "gold_unit_id": "s1.q5.eq2",
               "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": "s1.q5.eq1",
-              "gold_unit_id": null,
-              "operation": "ocr_only"
             },
             {
               "ocr_unit_id": null,
@@ -302,13 +297,18 @@
             },
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q5.eq2",
+              "gold_unit_id": "s1.q5.eq3",
               "operation": "gold_only"
             },
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q5.eq3",
+              "gold_unit_id": "s1.q5.eq1",
               "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": "s1.q5.eq1",
+              "gold_unit_id": null,
+              "operation": "ocr_only"
             }
           ],
           "requires_review": true
@@ -330,22 +330,22 @@
           "alignment_rows": [
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q6.eq2",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
-              "gold_unit_id": "s1.q6.eq3",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
               "gold_unit_id": "s1.q6.eq1",
               "operation": "gold_only"
             },
             {
               "ocr_unit_id": null,
               "gold_unit_id": "s1.q6.eq4",
+              "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": null,
+              "gold_unit_id": "s1.q6.eq2",
+              "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": null,
+              "gold_unit_id": "s1.q6.eq3",
               "operation": "gold_only"
             }
           ],
@@ -370,6 +370,16 @@
           "alignment_rows": [
             {
               "ocr_unit_id": null,
+              "gold_unit_id": "s1.q7.eq3",
+              "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": null,
+              "gold_unit_id": "s1.q7.eq2",
+              "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": null,
               "gold_unit_id": "s1.q7.eq1",
               "operation": "gold_only"
             },
@@ -381,16 +391,6 @@
             {
               "ocr_unit_id": null,
               "gold_unit_id": "s1.q7.eq4",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
-              "gold_unit_id": "s1.q7.eq2",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
-              "gold_unit_id": "s1.q7.eq3",
               "operation": "gold_only"
             }
           ],
@@ -423,12 +423,12 @@
             },
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q9.eq1",
+              "gold_unit_id": "s1.q9.eq2",
               "operation": "gold_only"
             },
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q9.eq2",
+              "gold_unit_id": "s1.q9.eq1",
               "operation": "gold_only"
             }
           ],
@@ -463,17 +463,17 @@
             },
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q10.eq2",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
               "gold_unit_id": "s1.q10.eq3",
               "operation": "gold_only"
             },
             {
               "ocr_unit_id": null,
               "gold_unit_id": "s1.q10.eq4",
+              "operation": "gold_only"
+            },
+            {
+              "ocr_unit_id": null,
+              "gold_unit_id": "s1.q10.eq2",
               "operation": "gold_only"
             }
           ],
@@ -498,11 +498,6 @@
           "alignment_rows": [
             {
               "ocr_unit_id": null,
-              "gold_unit_id": "s1.q12.eq4",
-              "operation": "gold_only"
-            },
-            {
-              "ocr_unit_id": null,
               "gold_unit_id": "s1.q12.eq1",
               "operation": "gold_only"
             },
@@ -510,6 +505,11 @@
               "ocr_unit_id": "s1.q12.eq1",
               "gold_unit_id": null,
               "operation": "ocr_only"
+            },
+            {
+              "ocr_unit_id": null,
+              "gold_unit_id": "s1.q12.eq4",
+              "operation": "gold_only"
             },
             {
               "ocr_unit_id": null,
@@ -550,7 +550,7 @@
       "insertion": 146,
       "substitution": 122
     },
-    "unaligned_unit_rows": 73,
+    "unaligned_unit_rows": 51,
     "errors_by_language_or_content_class": {
       "cjk_text": {
         "deletion": 13,
@@ -653,6 +653,11 @@
         ],
         "alignment_rows": [
           {
+            "ocr_unit_id": "s1.q1.eq2",
+            "gold_unit_id": "s1.q1.eq3",
+            "operation": "match"
+          },
+          {
             "ocr_unit_id": null,
             "gold_unit_id": "s1.q1.eq1",
             "operation": "gold_only"
@@ -666,11 +671,6 @@
             "ocr_unit_id": null,
             "gold_unit_id": "s1.q1.eq4",
             "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": "s1.q1.eq2",
-            "gold_unit_id": "s1.q1.eq3",
-            "operation": "match"
           }
         ],
         "requires_review": true
@@ -698,17 +698,17 @@
           },
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q2.eq4",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
             "gold_unit_id": "s1.q2.eq2",
             "operation": "gold_only"
           },
           {
             "ocr_unit_id": null,
             "gold_unit_id": "s1.q2.eq3",
+            "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": null,
+            "gold_unit_id": "s1.q2.eq4",
             "operation": "gold_only"
           }
         ],
@@ -734,17 +734,17 @@
         "alignment_rows": [
           {
             "ocr_unit_id": null,
+            "gold_unit_id": "s1.q3.eq4",
+            "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": null,
             "gold_unit_id": "s1.q3.eq2",
             "operation": "gold_only"
           },
           {
             "ocr_unit_id": null,
             "gold_unit_id": "s1.q3.eq3",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
-            "gold_unit_id": "s1.q3.eq4",
             "operation": "gold_only"
           },
           {
@@ -780,6 +780,11 @@
         "alignment_rows": [
           {
             "ocr_unit_id": null,
+            "gold_unit_id": "s1.q4.eq2",
+            "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": null,
             "gold_unit_id": "s1.q4.eq1",
             "operation": "gold_only"
           },
@@ -791,11 +796,6 @@
           {
             "ocr_unit_id": null,
             "gold_unit_id": "s1.q4.eq4",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
-            "gold_unit_id": "s1.q4.eq2",
             "operation": "gold_only"
           },
           {
@@ -826,13 +826,8 @@
         "alignment_rows": [
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q5.eq1",
+            "gold_unit_id": "s1.q5.eq2",
             "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": "s1.q5.eq1",
-            "gold_unit_id": null,
-            "operation": "ocr_only"
           },
           {
             "ocr_unit_id": null,
@@ -841,13 +836,18 @@
           },
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q5.eq2",
+            "gold_unit_id": "s1.q5.eq3",
             "operation": "gold_only"
           },
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q5.eq3",
+            "gold_unit_id": "s1.q5.eq1",
             "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": "s1.q5.eq1",
+            "gold_unit_id": null,
+            "operation": "ocr_only"
           }
         ],
         "requires_review": true
@@ -870,22 +870,22 @@
         "alignment_rows": [
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q6.eq2",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
-            "gold_unit_id": "s1.q6.eq3",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
             "gold_unit_id": "s1.q6.eq1",
             "operation": "gold_only"
           },
           {
             "ocr_unit_id": null,
             "gold_unit_id": "s1.q6.eq4",
+            "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": null,
+            "gold_unit_id": "s1.q6.eq2",
+            "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": null,
+            "gold_unit_id": "s1.q6.eq3",
             "operation": "gold_only"
           }
         ],
@@ -911,6 +911,16 @@
         "alignment_rows": [
           {
             "ocr_unit_id": null,
+            "gold_unit_id": "s1.q7.eq3",
+            "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": null,
+            "gold_unit_id": "s1.q7.eq2",
+            "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": null,
             "gold_unit_id": "s1.q7.eq1",
             "operation": "gold_only"
           },
@@ -922,16 +932,6 @@
           {
             "ocr_unit_id": null,
             "gold_unit_id": "s1.q7.eq4",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
-            "gold_unit_id": "s1.q7.eq2",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
-            "gold_unit_id": "s1.q7.eq3",
             "operation": "gold_only"
           }
         ],
@@ -965,12 +965,12 @@
           },
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q9.eq1",
+            "gold_unit_id": "s1.q9.eq2",
             "operation": "gold_only"
           },
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q9.eq2",
+            "gold_unit_id": "s1.q9.eq1",
             "operation": "gold_only"
           }
         ],
@@ -1006,17 +1006,17 @@
           },
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q10.eq2",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
             "gold_unit_id": "s1.q10.eq3",
             "operation": "gold_only"
           },
           {
             "ocr_unit_id": null,
             "gold_unit_id": "s1.q10.eq4",
+            "operation": "gold_only"
+          },
+          {
+            "ocr_unit_id": null,
+            "gold_unit_id": "s1.q10.eq2",
             "operation": "gold_only"
           }
         ],
@@ -1042,11 +1042,6 @@
         "alignment_rows": [
           {
             "ocr_unit_id": null,
-            "gold_unit_id": "s1.q12.eq4",
-            "operation": "gold_only"
-          },
-          {
-            "ocr_unit_id": null,
             "gold_unit_id": "s1.q12.eq1",
             "operation": "gold_only"
           },
@@ -1054,6 +1049,11 @@
             "ocr_unit_id": "s1.q12.eq1",
             "gold_unit_id": null,
             "operation": "ocr_only"
+          },
+          {
+            "ocr_unit_id": null,
+            "gold_unit_id": "s1.q12.eq4",
+            "operation": "gold_only"
           },
           {
             "ocr_unit_id": null,

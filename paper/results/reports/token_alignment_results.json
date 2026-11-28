@@ -2,9 +2,9 @@
   "unit_pair_count": 192,
   "similarity_backend": "rapidfuzz.fuzz.ratio",
   "excluded": {
-    "excluded_unit_count": 31,
-    "total_side_unit_count": 267,
-    "fraction": 0.116105
+    "excluded_unit_count": 4,
+    "total_side_unit_count": 186,
+    "fraction": 0.021505
   },
   "match_method_counts": {
     "parent_block_sequence": 81,

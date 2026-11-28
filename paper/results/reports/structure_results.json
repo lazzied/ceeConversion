@@ -10,6 +10,8 @@
     {
       "ocr_question": 3,
       "reference_question": 8,
+      "ocr_question_number": 3,
+      "reference_question_number": 8,
       "ocr_ordinal": 8,
       "reference_ordinal": 8,
       "match_method": "sequence_fuzzy",
@@ -65,6 +67,8 @@
     {
       "ocr_question": 18,
       "reference_question": 18,
+      "ocr_question_number": 18,
+      "reference_question_number": 18,
       "ocr_ordinal": 18,
       "reference_ordinal": 18,
       "match_method": "sequence_fuzzy",

@@ -41,7 +41,9 @@ def _unit_pair(ocr, gold, method, *, parent_fallback=False, matched=True, min_si
         "match_method": method if operation in {"match", "excluded_low_similarity"} else "unmatched",
         "used_parent_fallback": bool(parent_fallback and operation == "match"),
         "similarity_backend": SIMILARITY_BACKEND,
-        "count_in_metrics": (ocr or gold)["unit_type"] != "display_equation",
+        "count_in_metrics": (ocr or gold)["unit_type"] not in {
+            "display_equation", "figure", "table", "table_cell",
+        },
         "excluded": operation != "match",
     }
 

@@ -46,6 +46,7 @@ def _subquestion_records(question):
             "unit_id": unit_id,
             "parent_unit_id": question["_unit_id"],
             "label": label,
+            "location": f"block[{block_index}]",
             "text": str(block.get("text", "")),
             "block_index": block_index,
             "block": block,
@@ -108,7 +109,7 @@ def child_units(question):
 
 
 def content_units(question):
-    """Leaf units used for CER: stem, subquestions, blocks, figures, table cells."""
+    """Extract stem, subquestion, and ordered block units for alignment."""
     subquestions, equations = child_units(question)
     units = [question_record(question)]
     units.extend(subquestions)

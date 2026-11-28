@@ -1,7 +1,7 @@
 """Convert gold-standard LaTeX exam documents into canonical Markdown.
 Structure conversion lives here. ALL style normalization (dfrac, punctuation,
 spacing, blanks, brackets, number wrapping ...) is delegated to
-normalize_md.normalize_markdown, the same function the OCR side uses.
+paper.normalization.normalize_markdown, the same function the OCR side uses.
 """
 
 import sys
@@ -14,7 +14,10 @@ if str(PROJECT_ROOT) not in sys.path:
 import html
 import re
 
-from structural_fixes.normalization import normalize_markdown, edit_parts  # shared, single source of truth
+try:
+    from .normalization import normalize_markdown, edit_parts
+except ImportError:
+    from paper.normalization import normalize_markdown, edit_parts
 
 CIRCLED = {"1": "①", "2": "②", "3": "③", "4": "④", "5": "⑤"}
 

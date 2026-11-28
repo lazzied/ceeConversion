@@ -24,6 +24,7 @@ try:
     from .content_alignment import run_token_alignment, write_jsonl
     from .unit_extraction import document_units
     from .error_taxonomy import build_taxonomy_report
+    from .normalization import normalize_markdown
 except ImportError:
     from alignment_core import SIMILARITY_BACKEND
     from structure_alignment import write_reports
@@ -33,8 +34,7 @@ except ImportError:
     from content_alignment import run_token_alignment, write_jsonl
     from unit_extraction import document_units
     from error_taxonomy import build_taxonomy_report
-
-from structural_fixes.normalization import normalize_markdown
+    from paper.normalization import normalize_markdown
 
 
 DEFAULT_OCR = PROJECT_ROOT / "data/input/exam.md"
@@ -160,6 +160,7 @@ def _audit_sample(rows, raw_ocr, raw_gold, size=30, seed=31, previous_path=None)
             break
     raw_ocr_units, raw_gold_units = _all_unit_lookup(raw_ocr), _all_unit_lookup(raw_gold)
     result = []
+    selected_keys = set()
     for row in chosen:
         item = {
             "unit_type": row["unit_type"],
@@ -181,11 +182,23 @@ def _audit_sample(rows, raw_ocr, raw_gold, size=30, seed=31, previous_path=None)
             "review_notes": None,
         }
         key = (item["ocr_unit_id"], item["gold_unit_id"], item["operation"])
+        selected_keys.add(key)
         old = previous.get(key, {})
         for field in ("alignment_review_label", "conversion_noise", "human_review_label", "review_notes"):
             if old.get(field) is not None:
                 item[field] = old[field]
         result.append(item)
+    # Keep human annotations even when an alignment change removes that row
+    # from the current sample. Mark it stale so it remains auditable but never
+    # contributes to current alignment-quality estimates.
+    for key, old in previous.items():
+        has_review = any(old.get(field) is not None for field in (
+            "alignment_review_label", "conversion_noise", "human_review_label", "review_notes",
+        ))
+        if has_review and key not in selected_keys:
+            stale = dict(old)
+            stale["alignment_review_stale"] = True
+            result.append(stale)
     return result
 
 
@@ -280,6 +293,7 @@ def run_pipeline(ocr_path: Path, gold_path: Path, output_dir: Path, *,
         low_error_threshold=low_error_threshold,
         audit_rows=audit_rows, document_name=external_ocr_path.name,
         min_similarity=min_similarity,
+        structure_report=structure_report, taxonomy_report=taxonomy_report,
     )
     metrics["structure_error_counts"] = structure_report["error_counts"]
     metrics["structure_error_counts_by_document"] = {
@@ -335,6 +349,19 @@ def run_pipeline(ocr_path: Path, gold_path: Path, output_dir: Path, *,
         "parent_fallback_pair_count": sum(bool(row.get("used_parent_fallback")) for row in normalized_rows),
         "excluded_units": token_report["excluded"],
         "syntax_semantic_errors": token_report["error_counts"],
+        "math_evaluation": {
+            variant: {
+                "status": metrics[f"{variant}_multi_level_math_evaluation"]["status"],
+                "counts": metrics[f"{variant}_multi_level_math_evaluation"]["counts"],
+                "penalty_count": metrics[f"{variant}_multi_level_math_evaluation"]["penalty_count"],
+            }
+            for variant in ("raw", "normalized")
+        },
+        "structural_metrics": {
+            "normalized": metrics["structural_metrics"]["normalized"]["unit_level"],
+            "question_accuracy": metrics["structural_metrics"]["normalized"]["question_accuracy"],
+            "reading_order_accuracy": metrics["structural_metrics"]["normalized"]["reading_order_accuracy"],
+        },
     }
     write_json(reports_dir / "run_summary.json", summary)
     return summary

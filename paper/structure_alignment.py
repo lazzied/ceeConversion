@@ -210,6 +210,9 @@ def _run_reports(ocr_path, gold_path, *, min_similarity=0.35):
         similarities.append({
             "ocr_question": ocr_q.get("number") if ocr_q else None,
             "reference_question": gold_q.get("number") if gold_q else None,
+            "ocr_question_number": ocr_q.get("number") if ocr_q else None,
+            "reference_question_number": gold_q.get("number") if gold_q else None,
+            "question_number_match": (ocr_q.get("number") == gold_q.get("number")) if ocr_q and gold_q else None,
             "ocr_ordinal": ocr_q.get("_ordinal") if ocr_q else None,
             "reference_ordinal": gold_q.get("_ordinal") if gold_q else None,
             "similarity": _question_similarity(ocr_q, gold_q) if ocr_q and gold_q else 0.0,
@@ -231,6 +234,8 @@ def _run_reports(ocr_path, gold_path, *, min_similarity=0.35):
             structures.append({
                 "ocr_question": ocr_q.get("number") if ocr_q else None,
                 "reference_question": gold_q.get("number") if gold_q else None,
+                "ocr_question_number": ocr_q.get("number") if ocr_q else None,
+                "reference_question_number": gold_q.get("number") if gold_q else None,
                 "ocr_ordinal": ocr_q.get("_ordinal") if ocr_q else None,
                 "reference_ordinal": gold_q.get("_ordinal") if gold_q else None,
                 "match_method": pair["match_method"],
