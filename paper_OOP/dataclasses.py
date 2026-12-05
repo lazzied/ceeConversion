@@ -234,3 +234,76 @@ class UnitAlignment:
     def to_dict(self) -> dict[str, Any]:
         """Return the established alignment-report schema."""
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class SequenceRecord:
+    """One token or character and the content category it belongs to."""
+    token: str
+    category: str
+
+    def to_dict(self) -> dict[str, str]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class TokenRecord:
+    """Tokenizer output token and its stable content category."""
+    token: str
+    category: str
+
+    def to_dict(self) -> dict[str, str]:
+        return {"token": self.token, "category": self.category}
+
+
+@dataclass(frozen=True)
+class MathSpan:
+    """One delimited equation and its offsets in the original text."""
+    expression: str
+    delimiter: str
+    start: int
+    end: int
+
+
+@dataclass(frozen=True)
+class TokenizerConfig:
+    """Options controlling math delimiter inclusion and supported token patterns."""
+    include_math_delimiters: bool = True
+
+
+@dataclass(frozen=True)
+class AlignmentEdit:
+    """One insertion, deletion, substitution, or optionally retained match."""
+    operation: str
+    category: str | None
+    gold: str | None
+    ocr: str | None
+    gold_index: int | None
+    ocr_index: int | None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class AlignmentResult:
+    """Edit path plus total edit distance and reference sequence length."""
+    edits: list[AlignmentEdit]
+    distance: int
+    reference_length: int
+
+
+@dataclass(frozen=True)
+class UnitComparison:
+    """Token and character comparison results for one aligned unit pair."""
+    token_alignment: list[dict[str, Any]]
+    token_errors: list[dict[str, Any]]
+    unaligned_tokens: list[dict[str, Any]]
+    token_edit_distance: int
+    gold_token_count: int
+    character_errors: list[dict[str, Any]]
+    character_edit_distance: int
+    gold_character_count: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)

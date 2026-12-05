@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from paper.alignment_core import (
+from paper_OOP.alignment_core import (
     SIMILARITY_BACKEND, align_questions, matching_stage,
     monotonic_alignment, similarity,
 )
