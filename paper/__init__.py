@@ -1,1 +1,0 @@
-"""OCR research evaluation pipeline."""

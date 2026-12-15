@@ -1,174 +1,382 @@
-"""Hierarchical question, sub-question, and display-equation extraction."""
+"""Typed extraction of alignment units from parsed exam documents."""
 
 from __future__ import annotations
 
-import re
 import html
+import json
+import re
+from dataclasses import asdict, is_dataclass
+from pathlib import Path
+from typing import Any
 
+from paper.constants import DISPLAY_MATH, INLINE_MATH, STANDALONE_MATH, TABLE_CELL, TABLE_ROW
+from paper.dataclasses import (
+    DocumentUnitIndex, EquationUnit, QuestionUnit, QuestionUnitGroup,
+    SubQuestionUnit, TableCellUnit, TableUnit, Unit,
+)
 
-DISPLAY_MATH = re.compile(r"\$\$(.+?)\$\$|\\\[(.+?)\\\]", re.S)
-STANDALONE_MATH = re.compile(r"^\$(?!\$)(.+)\$$", re.S)
-TABLE_CELL = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.I | re.S)
-TABLE_ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.I | re.S)
+"""
+Exam
+  └─ Question 1
+      ├─ stem
+      ├─ subquestions
+      ├─ equations
+      ├─ choices
+      ├─ figures
+      └─ table
+
+to :
+
+s1.q1
+├── s1.q1.sub1.1
+├── s1.q1.eq1
+├── s1.q1.block1  (choice A)
+├── s1.q1.block2  (choice B)
+├── s1.q1.figure1
+└── s1.q1.table1
 
 """
 
-The purpose of this function is to extract all questions from all sections and put them into a single ordered list.
-For each question, it adds four metadata fields
-"""
-def flatten_questions(document):
-    """Return questions in reading order with stable document-local IDs."""
-    result = []
-    for section_index, section in enumerate(document.get("sections", [])):
-        for question_index, question in enumerate(section.get("questions", [])):
-            result.append({
-                **question,
-                "_section_index": section_index,
-                "_section_title": section.get("title", ""),
-                "_ordinal": len(result) + 1,
-                "_unit_id": f"s{section_index + 1}.q{question_index + 1}",
-            })
-    return result
+def _mapping(value: Any) -> dict[str, Any]:
+    """Turn one exam record into a regular dictionary.
+
+    A record may be a Python dataclass (the exam structure produced by the
+    Markdown parser) or a dictionary loaded from JSON. Dataclasses are copied
+    into dictionaries; dictionaries are used as-is.
+    """
+    if isinstance(value, dict):
+        return value
+    return asdict(value) if is_dataclass(value) else {}
 
 
-def _subquestion_records(question):
-    """Extract labeled sub-questions and assign each a stable child ID."""
-    occurrences = {}
-    records = []
-    for block_index, block in enumerate(question.get("blocks", [])):
-        if block.get("kind") != "sub_question":
-            continue
-        label = str(block.get("label", ""))
-        occurrences[label] = occurrences.get(label, 0) + 1
-        unit_id = f"{question['_unit_id']}.sub{label}.{occurrences[label]}"
-        records.append({
-            "unit_type": "sub_question",
-            "unit_id": unit_id,
-            "parent_unit_id": question["_unit_id"],
-            "label": label,
-            "location": f"block[{block_index}]",
-            "text": str(block.get("text", "")),
-            "block_index": block_index,
-            "block": block,
-        })
-    return records
+class QuestionExtractor:
+    """Flatten sections and create stable question-level alignment records."""
+
+    def extract(self, document: Any) -> list[dict[str, Any]]:
+        """Collect questions from all sections into one ordered list.
+
+        Here, “flatten” means removing the section nesting from the question
+        list while keeping the original reading order. Each question also gets
+        its section details, document position, and stable ``sN.qM`` ID.
+        """
+        doc = _mapping(document)
+        result = []
+        for section_index, raw_section in enumerate(doc.get("sections", [])):
+            section = _mapping(raw_section)
+            for question_index, raw_question in enumerate(section.get("questions", [])):
+                question = _mapping(raw_question)
+                result.append({
+                    **question,
+                    "_section_index": section_index,
+                    "_section_title": section.get("title", ""),
+                    "_ordinal": len(result) + 1,
+                    "_unit_id": f"s{section_index + 1}.q{question_index + 1}",
+                })
+        return result
+
+    def to_unit(self, question: dict[str, Any]) -> QuestionUnit:
+        """Create the alignable stem unit from one enriched question record."""
+        return QuestionUnit(
+            unit_id=question["_unit_id"], unit_type="question",
+            text=str(question.get("stem", "")), number=question.get("number"),
+            ordinal=question.get("_ordinal", 0), section=question.get("_section_title", ""),
+        )
 
 
-def _equation_records(question, subquestions):
-    """Find display equations and record which question part contains each one."""
-    labels = {record["label"]: record["unit_id"] for record in subquestions}
-    records = []
-    sources = [("stem", question.get("stem", ""), None)]
-    for block_index, block in enumerate(question.get("blocks", [])):
+class SubQuestionExtractor:
+    """Extract labeled sub-questions and disambiguate repeated labels."""
+
+    def extract(self, question: dict[str, Any]) -> list[SubQuestionUnit]:
+        """Find sub-question blocks and suffix repeated labels to make IDs unique."""
+        occurrences: dict[str, int] = {}
+        units = []
+        for block_index, raw_block in enumerate(question.get("blocks", [])):
+            block = _mapping(raw_block)
+            if block.get("kind") != "sub_question":
+                continue
+            label = str(block.get("label", ""))
+            occurrences[label] = occurrences.get(label, 0) + 1
+            units.append(SubQuestionUnit(
+                unit_id=f"{question['_unit_id']}.sub{label}.{occurrences[label]}",
+                unit_type="sub_question", text=str(block.get("text", "")),
+                parent_unit_id=question["_unit_id"], location=f"block[{block_index}]",
+                label=label, block_index=block_index,
+            ))
+        return units
+
+
+class EquationExtractor:
+    """Extract inline/display expressions and retain source offsets and ownership."""
+
+    def extract_inline(self, text: str) -> list[tuple[int, int, str, str]]:
+        """Return inline dollar-math spans as ``(start, end, expression, delimiter)``."""
+        return [(m.start(), m.end(), m.group(1), "$") for m in INLINE_MATH.finditer(text)]
+
+    def extract_display(self, text: str) -> list[tuple[int, int, str, str]]:
+        """Return ``$$...$$`` and ``\\[...\\]`` spans with source offsets."""
+        records = []
+        for match in DISPLAY_MATH.finditer(text):
+            expression = match.group(1) if match.group(1) is not None else match.group(2)
+            delimiter = "$$" if match.group(1) is not None else r"\["
+            records.append((match.start(), match.end(), expression, delimiter))
+        return records
+
+    def extract(self, question: dict[str, Any], subquestions: list[SubQuestionUnit]) -> list[EquationUnit]:
+        """Extract equations from the stem and content blocks in source order.
+
+        Display and inline delimiters are retained, IDs use ``sN.qM.eqK``, and
+        ``follows_sub_question`` associates each expression with its subquestion.
+        A block consisting only of single-dollar math is treated as display math
+        for compatibility with the existing segmentation output.
+        """
+        sub_by_label = {unit.label: unit.unit_id for unit in subquestions}
+        sources = [("stem", str(question.get("stem", "")), None)]
+        for block_index, raw_block in enumerate(question.get("blocks", [])):
+            block = _mapping(raw_block)
+            text = str(block.get("text", ""))
+            if not text:
+                continue
+            label = str(block.get("follows_sub_question") or "")
+            sources.append((f"block[{block_index}]", text, sub_by_label.get(label)))
+        equations = []
+        for location, text, parent_id in sources:
+            spans = self.extract_display(text)
+            # Standalone single-dollar math is a display equation in legacy data;
+            # do not duplicate it as an inline expression.
+            standalone = STANDALONE_MATH.match(text.strip())
+            if not spans and standalone:
+                start = text.find("$")
+                spans = [(start, start + len(text.strip()), standalone.group(1), "$")]
+            else:
+                spans += self.extract_inline(text)
+            spans.sort(key=lambda record: record[0])
+            for start, end, expression, delimiter in spans:
+                number = len(equations) + 1
+                equations.append(EquationUnit(
+                    unit_id=f"{question['_unit_id']}.eq{number}",
+                    unit_type="display_equation" if delimiter != "$" or standalone else "inline_equation",
+                    text=expression.strip(), expression=expression.strip(), delimiter=delimiter,
+                    parent_unit_id=parent_id or question["_unit_id"],
+                    parent_subquestion_id=parent_id, location=location,
+                    char_start=start, char_end=end,
+                ))
+        return equations
+
+
+class FigureExtractor:
+    """Create a figure unit from a parsed figure block."""
+
+    def extract(self, question_id: str, block_index: int, block: dict[str, Any]) -> list[Unit]:
+        """Create a figure unit whose ID reflects its original block position."""
+        figure = _mapping(block.get("figure"))
+        path = figure.get("path", "") if figure else ""
+        return [Unit(f"{question_id}.figure{block_index + 1}", "figure", str(path),
+                     question_id, f"block[{block_index}]", metadata={"block_kind": block.get("kind")})]
+
+
+class TableExtractor:
+    """Extract a table layout unit followed by individually addressable cells."""
+
+    def extract(self, question_id: str, block_index: int, block: dict[str, Any]) -> list[Unit]:
+        """Create one table unit and ordered cell units with row-width metadata."""
+        table_id = f"{question_id}.table{block_index + 1}"
         text = str(block.get("text", ""))
-        if not text:
-            continue
-        label = str(block.get("follows_sub_question") or "")
-        sources.append((f"block[{block_index}]", text, labels.get(label)))
+        rows = TABLE_ROW.findall(text)
+        widths = [len(TABLE_CELL.findall(row)) for row in rows]
+        result: list[Unit] = [TableUnit(
+            table_id, "table", "<table>", question_id, f"block[{block_index}]",
+            row_widths=widths,
+        )]
+        for cell_index, raw_cell in enumerate(TABLE_CELL.findall(text)):
+            value = html.unescape(re.sub(r"<[^>]+>", "", raw_cell)).strip()
+            result.append(TableCellUnit(
+                f"{table_id}.cell{cell_index + 1}", "table_cell", value, table_id,
+                f"block[{block_index}].cell[{cell_index}]", cell_index=cell_index,
+            ))
+        return result
 
-    equation_index = 0
-    for location, text, parent_id in sources:
-        matches = list(DISPLAY_MATH.finditer(text))
-        found_spans = [(m.start(), m.end(), m.group(1) if m.group(1) is not None else m.group(2)) for m in matches]
-        standalone = STANDALONE_MATH.match(text.strip())
-        if not found_spans and standalone:
-            found_spans = [(0, len(text), standalone.group(1))]
-        for start, end, equation in found_spans:
-            equation_index += 1
-            records.append({
-                "unit_type": "display_equation",
-                "unit_id": f"{question['_unit_id']}.eq{equation_index}",
-                "parent_unit_id": parent_id or question["_unit_id"],
-                "parent_subquestion_id": parent_id,
-                "text": equation.strip(),
-                "location": location,
-                "char_start": start,
-                "char_end": end,
+
+class ChoiceExtractor:
+    """Build a choice unit while retaining its label and optional figure path."""
+
+    def extract(self, question_id: str, block_index: int, block: dict[str, Any]) -> list[Unit]:
+        """Create one choice unit, carrying an attached figure path in its text."""
+        figure = _mapping(block.get("figure"))
+        text = str(block.get("text", ""))
+        if figure:
+            text = " ".join(part for part in (text, str(figure.get("path", ""))) if part)
+        return [Unit(f"{question_id}.block{block_index + 1}", "choice", text,
+                     question_id, f"block[{block_index}]", str(block.get("label", "")))]
+
+
+class TextBlockExtractor:
+    """Build ordinary text, statement, and sub-question content units."""
+
+    def extract(self, question_id: str, block_index: int, block: dict[str, Any]) -> list[Unit]:
+        """Create a labeled content unit for prose, statements, or other block kinds."""
+        kind = str(block.get("kind", "unknown"))
+        label = str(block.get("label", ""))
+        text = " ".join(part for part in (label, str(block.get("text", ""))) if part).strip()
+        return [Unit(f"{question_id}.block{block_index + 1}", kind, text,
+                     question_id, f"block[{block_index}]", label)]
+
+
+class BlockExtractor:
+    """Dispatch parsed blocks and exclude sub-questions already indexed separately."""
+
+    def __init__(self, figure=None, table=None, choice=None, text=None):
+        """Inject specialized block extractors or create their standard defaults."""
+        self.figure = figure or FigureExtractor()
+        self.table = table or TableExtractor()
+        self.choice = choice or ChoiceExtractor()
+        self.text = text or TextBlockExtractor()
+
+    def extract(self, question: dict[str, Any], block_index: int, block: Any) -> list[Unit]:
+        """Dispatch one source block and return its structural alignment units.
+
+        Subquestion blocks are omitted because ``SubQuestionExtractor`` already
+        indexes them. Tables expand to table plus cells; choice figures preserve
+        both the figure unit and the labeled choice unit.
+        """
+        block = _mapping(block)
+        kind = block.get("kind", "unknown")
+        if kind == "sub_question":
+            return []
+        question_id = question["_unit_id"]
+        if kind == "figure":
+            return self.figure.extract(question_id, block_index, block)
+        if block.get("figure"):
+            figure_units = self.figure.extract(question_id, block_index, {
+                **block, "kind": "figure",
             })
-    return records
+            if kind == "choice":
+                return [*figure_units, *self.choice.extract(question_id, block_index, block)]
+            return figure_units
+        if kind == "table":
+            return self.table.extract(question_id, block_index, block)
+        if kind == "choice":
+            return self.choice.extract(question_id, block_index, block)
+        return self.text.extract(question_id, block_index, block)
 
 
-def question_record(question):
-    """Create the canonical alignment record for one question stem."""
+class DocumentUnitBuilder:
+    """Assemble typed extractors into a per-question document hierarchy."""
+
+    def __init__(self, questions=None, subquestions=None, equations=None, blocks=None):
+        """Wire the extraction stages, allowing individual services to be replaced."""
+        self.questions = questions or QuestionExtractor()
+        self.subquestions = subquestions or SubQuestionExtractor()
+        self.equations = equations or EquationExtractor()
+        self.blocks = blocks or BlockExtractor()
+
+    def build(self, document: Any) -> DocumentUnitIndex:
+        """Build the typed document index by question, then by child unit type."""
+        question_records = self.questions.extract(document)
+        groups = {}
+        question_units = []
+        for question in question_records:
+            question_unit = self.questions.to_unit(question)
+            subquestions = self.subquestions.extract(question)
+            equations = self.equations.extract(question, subquestions)
+            content = []
+            for index, block in enumerate(question.get("blocks", [])):
+                content.extend(self.blocks.extract(question, index, block))
+            groups[question_unit.unit_id] = QuestionUnitGroup(
+                question_unit, subquestions, equations, content, question,
+            )
+            question_units.append(question_unit)
+        return DocumentUnitIndex(question_units, groups)
+
+
+class UnitExtractor:
+    """Collect the parts of an exam into units that can be compared.
+
+    Pipeline: read the exam and its sections → put questions into one ordered
+    list and assign IDs → find subquestions → find inline and display equations
+    and their parent questions → split remaining blocks into text, figure,
+    table, choice, and table-cell units → group the results into a
+    ``DocumentUnitIndex``. Input can be the exam data returned by the Markdown
+    parser or a dictionary loaded from JSON. Use ``index.to_dict()`` when older
+    code needs dictionaries.
+    """
+
+    def __init__(self, questions=None, subquestions=None, equations=None, blocks=None):
+        """Configure the builder with optional custom extraction components."""
+        self.builder = DocumentUnitBuilder(questions, subquestions, equations, blocks)
+
+    def extract(self, document: Any) -> DocumentUnitIndex:
+        """Return typed, grouped units for one parsed exam document."""
+        return self.builder.build(document)
+
+
+def flatten_questions(document: Any) -> list[dict[str, Any]]:
+    """Compatibility wrapper returning legacy flattened question dictionaries.
+
+    Use this where callers still need ``_unit_id``/``_ordinal`` mapping fields.
+    """
+    return QuestionExtractor().extract(document)
+
+
+def document_units(document: Any):
+    """Return the legacy ``(questions, groups)`` dictionaries for old consumers.
+
+    New code should use ``UnitExtractor.extract`` and its typed index directly.
+    """
+    index = UnitExtractor().extract(document)
+    serialized = index.to_dict()
+    return flatten_questions(document), serialized["groups"]
+
+
+def unit_lookup(document: Any) -> dict[str, dict[str, Any]]:
+    """Index every extracted unit by ID for evaluation metric lookups."""
+    _, groups = document_units(document)
     return {
-        "unit_type": "question",
-        "unit_id": question["_unit_id"],
-        "parent_unit_id": None,
-        "section": question.get("_section_title", ""),
-        "number": question.get("number"),
-        "ordinal": question.get("_ordinal"),
-        "text": str(question.get("stem", "")),
+        unit["unit_id"]: unit
+        for group in groups.values()
+        for unit in (
+            group["question"],
+            *group["sub_questions"],
+            *group["display_equations"],
+            *group["content_units"],
+        )
     }
 
 
-def child_units(question):
-    """Extract sub-question and display-equation records from one question."""
-    subquestions = _subquestion_records(question)
-    equations = _equation_records(question, subquestions)
+def content_units(question: dict[str, Any]):
+    """Return one question's legacy content-unit and equation lists.
+
+    A missing ``_unit_id`` is defaulted to ``s1.q1`` for standalone use.
+    """
+    question = dict(question)
+    question.setdefault("_unit_id", "s1.q1")
+    question.setdefault("_ordinal", 1)
+    question.setdefault("_section_title", "")
+    question_unit = QuestionExtractor().to_unit(question)
+    subquestions = SubQuestionExtractor().extract(question)
+    equations = EquationExtractor().extract(question, subquestions)
+    content = []
+    block_extractor = BlockExtractor()
+    for index, block in enumerate(question.get("blocks", [])):
+        content.extend(block_extractor.extract(question, index, block))
+    return ([question_unit.to_dict(), *[unit.to_dict() for unit in subquestions],
+             *[unit.to_dict() for unit in content]],
+            [unit.to_dict() for unit in equations])
+
+
+def child_units(question: dict[str, Any]):
+    """Return only the subquestion and equation portions of a question record."""
+    units, equations = content_units(question)
+    subquestions = [unit for unit in units if unit.get("unit_type") == "sub_question"]
     return subquestions, equations
 
 
-def content_units(question):
-    """Extract stem, subquestion, and ordered block units for alignment."""
-    subquestions, equations = child_units(question)
-    units = [question_record(question)]
-    units.extend(subquestions)
-    subquestion_indexes = {unit["block_index"] for unit in subquestions}
-    for block_index, block in enumerate(question.get("blocks", [])):
-        if block_index in subquestion_indexes:
-            continue
-        kind = block.get("kind", "unknown")
-        location = f"block[{block_index}]"
-        if kind == "figure" or block.get("figure"):
-            figure = block.get("figure")
-            path = figure.get("path", "") if isinstance(figure, dict) else (figure or "")
-            units.append({
-                "unit_type": "figure", "unit_id": f"{question['_unit_id']}.figure{block_index + 1}",
-                "parent_unit_id": question["_unit_id"], "text": str(path), "location": location,
-                "block_kind": kind,
-            })
-            if kind == "figure":
-                continue
-        if kind == "table":
-            table_text = str(block.get("text", ""))
-            row_widths = [
-                len(TABLE_CELL.findall(row)) for row in TABLE_ROW.findall(table_text)
-            ]
-            units.append({
-                "unit_type": "table", "unit_id": f"{question['_unit_id']}.table{block_index + 1}",
-                "parent_unit_id": question["_unit_id"], "text": "<table>", "location": location,
-                "table_row_count": len(row_widths), "table_row_widths": row_widths,
-            })
-            for cell_index, raw_cell in enumerate(TABLE_CELL.findall(table_text)):
-                cell = html.unescape(re.sub(r"<[^>]+>", "", raw_cell)).strip()
-                units.append({
-                    "unit_type": "table_cell", "unit_id": f"{question['_unit_id']}.table{block_index + 1}.cell{cell_index + 1}",
-                    "parent_unit_id": f"{question['_unit_id']}.table{block_index + 1}", "text": cell,
-                    "location": f"{location}.cell[{cell_index}]", "cell_index": cell_index,
-                })
-            continue
-        label = str(block.get("label", ""))
-        text = " ".join(part for part in (label, str(block.get("text", ""))) if part).strip()
-        units.append({
-            "unit_type": kind, "unit_id": f"{question['_unit_id']}.block{block_index + 1}",
-            "parent_unit_id": question["_unit_id"], "label": label,
-            "text": text, "location": location,
-        })
-    return units, equations
-
-
-def document_units(document):
-    """Return question records and a question-id keyed hierarchy of child units."""
-    questions = flatten_questions(document)
-    units = {}
-    for question in questions:
-        subquestions, equations = child_units(question)
-        content, _ = content_units(question)
-        units[question["_unit_id"]] = {
-            "question": question_record(question),
-            "sub_questions": subquestions,
-            "display_equations": equations,
-            "content_units": content,
-            "source_question": question,
-        }
-    return questions, units
+def main(input_path: Path, output_path: Path) -> Path:
+    """Extract units from a segmentation JSON file and save them as JSON."""
+    source, destination = Path(input_path), Path(output_path)
+    document = json.loads(source.read_text(encoding="utf-8"))
+    units = UnitExtractor().extract(document).to_dict()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(units, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return destination
