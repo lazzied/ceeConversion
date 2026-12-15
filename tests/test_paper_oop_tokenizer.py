@@ -1,4 +1,4 @@
-from paper_OOP.tokenizer import (
+from paper_OOP.utility.tokenizer import (
     CharacterTokenizer,
     ContentTokenizer,
     MathSpanExtractor,

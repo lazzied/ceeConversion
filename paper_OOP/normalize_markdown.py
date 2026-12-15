@@ -6,6 +6,7 @@ import html
 import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from pathlib import Path
 
 from paper_OOP.constants import *
 
@@ -223,12 +224,6 @@ class MarkdownTextNormalizer(NormalizationComponent):
                 return l
             return self.edit_parts(l, edit_text=lambda t: loose.sub(lambda m: '$' + m.group() + '$', t))
         return '\n'.join((line(l) for l in md.split('\n')))
-
-    def fix_ocr(self, markdown):
-        """OCR-only repairs (content-changing). Run after the baseline is measured.
-
-            Examples: `"已知 A"` wraps the symbol and returns cleaned text."""
-        return self.clean_whitespace(self.wrap_loose_symbols(markdown))
 
     def normalize(self, markdown: str) -> str:
         """Apply this component’s normalization operations.
@@ -532,7 +527,14 @@ class TableNormalizer(NormalizationComponent):
             if not t or t.group(2).lower() not in {'table', 'tr', 'td', 'th'}:
                 return m.group(0)
             return f'<{t.group(1)}{t.group(2).lower()}>'
-        return re.sub('<[^>]+>', clean, md)
+        md = re.sub('<[^>]+>', clean, md)
+
+        def clean_table(match):
+            table = re.sub(r'>\s+<', '><', match.group(0))
+            # Keep each empty cell distinct: one blank cell becomes one marker.
+            return re.sub(r'<(td|th)>\s*</\1>', r'<\1>___</\1>', table)
+
+        return re.sub(r'<table>.*?</table>', clean_table, md, flags=re.I | re.S)
 
     def normalize(self, markdown: str) -> str:
         """Apply this component’s normalization operations.
@@ -543,14 +545,25 @@ class TableNormalizer(NormalizationComponent):
 
 
 class AnswerChoiceNormalizer(NormalizationComponent):
-    """Put inline A–D answer choices on separate lines without reordering."""
+    """Canonicalize A–H labels and put each option on its own line."""
 
     def split_options(self, md):
         """Normalize inline answer choices while keeping their labels and order.
 
             Examples: `"Stem (A) x (B) y"` puts each labeled option on a new line."""
-        opt = '(?:\\([A-D]\\)|（[A-D]）)'
-        return self.edit_parts(md, edit_text=lambda t: re.sub(f'[ \\t]+(?={opt})', '\n', t))
+        opt = re.compile(r'[（(]([A-HＡ-Ｈ])[）)]')
+
+        def canonicalize(text):
+            def label(match):
+                letter = match.group(1)
+                if 'Ａ' <= letter <= 'Ｈ':
+                    letter = chr(ord(letter) - 0xFEE0)
+                return f'({letter})'
+
+            text = opt.sub(label, text)
+            return re.sub(r'[ \t]*(?=\([A-H]\))', '\n', text)
+
+        return self.edit_parts(md, edit_text=canonicalize)
 
     def normalize(self, markdown: str) -> str:
         """Apply this component’s normalization operations.
@@ -608,10 +621,10 @@ class MarkdownNormalizer:
         self.symbol_normalizer = symbol_normalizer or SymbolNormalizer()
         self.rules = list(rules or [])
 
-    def _steps(self, wrap_symbols=False):
+    def _steps(self):
         """Return the ordered operations, preserving the established output.
 
-            Examples: `_steps()[-1][0]` is `"clean_whitespace"` when optional wrapping is off."""
+            Examples: `_steps()[-1][0]` is `"clean_whitespace"`."""
         t, m, f, tb, a, s = (self.text_normalizer, self.math_normalizer,
                              self.figure_normalizer, self.table_normalizer,
                              self.answer_choice_normalizer, self.symbol_normalizer)
@@ -644,21 +657,15 @@ class MarkdownNormalizer:
             ("split_options", a.split_options),
             ("clean_whitespace", t.clean_whitespace),
         ]
-        if wrap_symbols:
-            steps.append(("wrap_loose_symbols", t.wrap_loose_symbols))
         return steps
 
-    def normalize_with_result(self, markdown: str, *, wrap_symbols=False) -> NormalizationResult:
+    def normalize_with_result(self, markdown: str) -> NormalizationResult:
         """Normalize one document and report which stages changed its text.
-
-        ``wrap_symbols`` enables a heuristic that wraps short loose Latin
-        symbols in Chinese prose; it is off by default because it can change
-        content rather than merely standardize formatting.
 
             Examples: `normalize_with_result("A &amp; B").text` → `"A & B\n"`."""
         text = markdown
         changed_steps = []
-        for name, step in self._steps(wrap_symbols=wrap_symbols):
+        for name, step in self._steps():
             result = step(text)
             if result != text:
                 changed_steps.append(name)
@@ -670,22 +677,28 @@ class MarkdownNormalizer:
             text = result
         return NormalizationResult(text, text != markdown, tuple(changed_steps))
 
-    def normalize(self, markdown: str, *, wrap_symbols=False) -> str:
+    def normalize(self, markdown: str) -> str:
         """Return normalized Markdown.
 
             Examples: `normalize("A &amp; B")` returns normalized Markdown as a string."""
-        return self.normalize_with_result(markdown, wrap_symbols=wrap_symbols).text
+        return self.normalize_with_result(markdown).text
 
 
-def normalize_markdown(markdown: str, wrap_symbols=False) -> str:
+def normalize_markdown(markdown: str) -> str:
     """Compatibility helper using the object-oriented normalizer.
 
         Examples: `normalize_markdown("A &amp; B")` → `"A & B\n"`."""
-    return MarkdownNormalizer().normalize(markdown, wrap_symbols=wrap_symbols)
+    return MarkdownNormalizer().normalize(markdown)
 
 
-def fix_ocr(markdown: str) -> str:
-    """Apply OCR-only content-changing heuristics after baseline scoring.
+def main(input_path: Path, output_path: Path) -> Path:
+    """Normalize a Markdown file and write the result to ``output_path``.
 
-        Examples: `fix_ocr("已知 A")` applies the OCR-only symbol heuristic."""
-    return MarkdownTextNormalizer().fix_ocr(markdown)
+    Example: ``main(Path("input.md"), Path("normalized.md"))`` writes the
+    normalized document, including loose-symbol repair, to the destination.
+    """
+    source, destination = Path(input_path), Path(output_path)
+    normalized = normalize_markdown(source.read_text(encoding="utf-8"))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(normalized, encoding="utf-8")
+    return destination

@@ -11,7 +11,7 @@ from pathlib import Path
 from paper_OOP.dataclasses import Block, Exam, Figure, Question, Section
 
 from paper_OOP.constants import CIRCLED
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+from paper_OOP.utility.helper import ExamSerializer
 
 
 class MarkdownBlockSplitter:
@@ -216,67 +216,16 @@ class ExamMarkdownParser:
         return exam
 
 
-class ExamSerializer:
-    """Write exam data in the legacy ``asdict`` JSON representation."""
-    def write(self, exam: Exam, path: Path) -> None:
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(asdict(exam), ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def describe(question: Question) -> str:
-    """Return a compact ordered summary of a question's block kinds and labels."""
-    return " > ".join(
-        f"{block.kind[:3]}({block.label})" if block.kind in {"sub_question", "statement", "choice"}
-        else block.kind for block in question.blocks
-    )
 
+def main(input_path: Path, output_path: Path) -> Path:
+    """Segment a Markdown file and save its exam structure as JSON.
 
-# Compatibility wrappers for callers migrating from paper.exam_segmentation.
-_default_parser = ExamMarkdownParser()
-parse_figure = FigureParser().parse
-parse_choices = ChoiceParser().parse
-split_blocks = MarkdownBlockSplitter().split
-_question_number = QuestionParser().parse_number_and_stem
-_markdown_table_html = TableParser()._convert_pipe_table
-def segment(markdown: str) -> Exam:
-    """Public API: parse Markdown into the exam section/question hierarchy."""
-    return _default_parser.parse(markdown)
-
-
-def parse_exam(markdown: str) -> Exam:
-    """Compatibility alias for callers using the former parser function name."""
-    return segment(markdown)
-
-
-class ExamSegmentationCLI:
-    """Parse gold and OCR Markdown files, print summaries, and write JSON."""
-    def __init__(self, parser=None, serializer=None):
-        self.parser = parser or ExamMarkdownParser()
-        self.serializer = serializer or ExamSerializer()
-
-    def run(self, gold_markdown_path: Path, ocr_markdown_path: Path,
-            gold_output_path: Path, ocr_output_path: Path) -> None:
-        for source, destination in ((Path(gold_markdown_path), Path(gold_output_path)),
-                                    (Path(ocr_markdown_path), Path(ocr_output_path))):
-            exam = self.parser.parse(source.read_text(encoding="utf-8"))
-            print(f"\nProcessing: {source}\n{exam.title}")
-            for section in exam.sections:
-                print(f"  {section.title}: {len(section.questions)} questions")
-                for question in section.questions:
-                    print(f"    Q{question.number:<2} {question.kind:<13} {describe(question)}")
-            self.serializer.write(exam, destination)
-            print("Wrote", destination)
-
-
-def main(gold_markdown_path=PROJECT_ROOT / "paper/example_01_exam_markdown.md",
-         ocr_markdown_path=PROJECT_ROOT / "data/input/exam.md",
-         gold_output_path=PROJECT_ROOT / "paper/results/segmentations/manual/reference.json",
-         ocr_output_path=PROJECT_ROOT / "paper/results/segmentations/manual/ocr.json"):
-    """Compatibility CLI for segmenting the default gold and OCR documents."""
-    ExamSegmentationCLI().run(gold_markdown_path, ocr_markdown_path,
-                              gold_output_path, ocr_output_path)
-
-
-if __name__ == "__main__":
-    main()
+    Example: ``main(Path("exam.md"), Path("exam_segmentation.json"))``.
+    """
+    source, destination = Path(input_path), Path(output_path)
+    markdown = source.read_text(encoding="utf-8")
+    exam = ExamMarkdownParser().parse(markdown)
+    ExamSerializer().write(exam, destination)
+    return destination

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import html
+import json
 import re
-import unicodedata
 from dataclasses import asdict, is_dataclass
+from pathlib import Path
 from typing import Any
 
 from paper_OOP.constants import DISPLAY_MATH, INLINE_MATH, STANDALONE_MATH, TABLE_CELL, TABLE_ROW
@@ -15,181 +16,24 @@ from paper_OOP.dataclasses import (
 )
 
 """
-Unit extraction turns one segmented exam into an alignment-ready hierarchy.
-
-## Input
-
-A segmented document containing:
-
-```text
 Exam
-→ sections
-→ questions
-→ blocks
-```
+  └─ Question 1
+      ├─ stem
+      ├─ subquestions
+      ├─ equations
+      ├─ choices
+      ├─ figures
+      └─ table
 
-## Output
+to :
 
-A question-keyed unit hierarchy:
-
-```python
-{
-    "s1.q1": {
-        "question": ...,
-        "sub_questions": [...],
-        "display_equations": [...],
-        "content_units": [...],
-        "source_question": ...
-    }
-}
-```
-
-## Pipeline
-
-### 1. Flatten questions
-
-`flatten_questions()` walks sections and assigns:
-
-```text
 s1.q1
-s1.q2
-s2.q1
-```
-
-It also adds:
-
-- section title
-- printed question number
-- ordinal number
-- stable unit ID
-
-### 2. Extract subquestions
-
-`SubQuestionExtractor` scans blocks with `kind == "sub_question"`.
-
-Example:
-
-```text
-(1) 求通项公式
-(2) 求前 n 项和
-```
-
-becomes:
-
-```text
-s1.q1.sub1.1
-s1.q1.sub2.1
-```
-
-Repeated labels receive separate occurrence IDs.
-
-### 3. Extract display equations
-
-`EquationExtractor` scans:
-
-- question stem
-- ordinary blocks
-- subquestion text
-
-It finds:
-
-- `$$...$$`
-- `\[...\]`
-- standalone `$...$`
-
-Each equation receives:
-
-```text
-s1.q1.eq1
-s1.q1.eq2
-```
-
-It records:
-
-- parent question
-- parent subquestion
-- source location
-- character offsets
-- expression text
-- inline/display type
-
-### 4. Extract question unit
-
-A question unit contains the stem:
-
-```text
-unit_type = question
-unit_id = s1.q1
-text = question stem
-```
-
-### 5. Extract content units
-
-`BlockExtractor` converts ordered blocks into units:
-
-- text → `text`
-- statement → `statement`
-- choice → `choice`
-- figure → `figure`
-- table → `table`
-- table cells → `table_cell`
-
-Subquestion blocks are excluded from ordinary content because they are represented separately.
-
-## Example
-
-```text
-Question 1
-Stem: 已知 $x>0$
-Choices A–D
-Two display equations
-One figure
-```
-
-The resulting unit structure includes:
-
-```text
-s1.q1                     question
-s1.q1.eq1                 display equation
-s1.q1.eq2                 display equation
-s1.q1.block1              choice A
-s1.q1.block2              choice B
-s1.q1.block3              choice C
-s1.q1.block4              choice D
-s1.q1.figure1             figure
-```
-
-## Table extraction
-
-A table produces:
-
-```text
-s1.q1.table1
-s1.q1.table1.cell1
-s1.q1.table1.cell2
-```
-
-It also records:
-
-- row count
-- number of cells in each row
-- cell index
-- cell text
-- table location
-
-## Result
-
-The unit index contains all units grouped by question:
-
-```text
-Question hierarchy
-├── question
-├── subquestions
-├── display equations
-└── content units
-```
-
-It is then passed to the unit matcher, alongside the same structure extracted from the reference document.
+├── s1.q1.sub1.1
+├── s1.q1.eq1
+├── s1.q1.block1  (choice A)
+├── s1.q1.block2  (choice B)
+├── s1.q1.figure1
+└── s1.q1.table1
 
 """
 
@@ -483,6 +327,21 @@ def document_units(document: Any):
     return flatten_questions(document), serialized["groups"]
 
 
+def unit_lookup(document: Any) -> dict[str, dict[str, Any]]:
+    """Index every extracted unit by ID for evaluation metric lookups."""
+    _, groups = document_units(document)
+    return {
+        unit["unit_id"]: unit
+        for group in groups.values()
+        for unit in (
+            group["question"],
+            *group["sub_questions"],
+            *group["display_equations"],
+            *group["content_units"],
+        )
+    }
+
+
 def content_units(question: dict[str, Any]):
     """Return one question's legacy content-unit and equation lists.
 
@@ -509,3 +368,15 @@ def child_units(question: dict[str, Any]):
     units, equations = content_units(question)
     subquestions = [unit for unit in units if unit.get("unit_type") == "sub_question"]
     return subquestions, equations
+
+
+def main(input_path: Path, output_path: Path) -> Path:
+    """Extract units from a segmentation JSON file and save them as JSON."""
+    source, destination = Path(input_path), Path(output_path)
+    document = json.loads(source.read_text(encoding="utf-8"))
+    units = UnitExtractor().extract(document).to_dict()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(units, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return destination

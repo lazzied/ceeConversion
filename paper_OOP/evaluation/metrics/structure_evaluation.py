@@ -1,8 +1,11 @@
 """Unit alignment and document-structure scoring APIs."""
 
+import json
 from collections import Counter, defaultdict
+from pathlib import Path
 
-from paper_OOP.unit_extraction import flatten_questions
+from paper_OOP.unit_extraction import flatten_questions, unit_lookup
+from paper_OOP.evaluation.comparison.unit_comparison import ExcludedUnitSummary
 
 
 class AlignmentMetrics:
@@ -154,17 +157,12 @@ class AlignmentMetrics:
 
     @staticmethod
     def excluded_fraction(rows):
-        """Report eligible unit sides excluded from scoring."""
-        eligible = [row for row in rows if row.get("count_in_metrics", True)]
-        total = sum(bool(row.get("ocr_unit_id")) + bool(row.get("gold_unit_id")) for row in eligible)
-        excluded = sum(
-            bool(row.get("ocr_unit_id")) + bool(row.get("gold_unit_id"))
-            for row in eligible if row.get("excluded")
-        )
+        """Report excluded sides using the shared unit-side summary."""
+        summary = ExcludedUnitSummary.from_rows(rows)
         return {
-            "excluded_side_units": excluded,
-            "total_side_units": total,
-            "fraction": round(excluded / total, 6) if total else 0.0,
+            "excluded_side_units": summary.excluded_unit_count,
+            "total_side_units": summary.total_side_unit_count,
+            "fraction": summary.fraction,
         }
 
 
@@ -268,3 +266,44 @@ class StructuralMetrics:
                 "recall": round(equation_pairs / recall_denominator, 6) if recall_denominator else None,
             },
         }
+
+
+def main(input_path: Path, output_path: Path) -> Path:
+    """Evaluate structural alignment from a JSON bundle and write the report.
+
+    The input object requires ``rows`` and may include extracted unit maps or
+    source documents, plus optional structure, math, and taxonomy reports.
+    """
+    source, destination = Path(input_path), Path(output_path)
+    data = json.loads(source.read_text(encoding="utf-8"))
+    rows = data["rows"]
+    ocr_units = data.get("ocr_units") or (
+        unit_lookup(data["ocr_document"]) if data.get("ocr_document") is not None else {}
+    )
+    reference_units = data.get("reference_units") or (
+        unit_lookup(data["reference_document"])
+        if data.get("reference_document") is not None else {}
+    )
+    alignment = AlignmentMetrics()
+    reading_order = data.get("reading_order")
+    if reading_order is None and data.get("reference_document") is not None:
+        reading_order = alignment.reading_order(rows, data["reference_document"])
+    reading_order = reading_order or {"accuracy_proxy": None}
+    report = {
+        "unit_level": alignment.coverage(rows),
+        "reading_order": reading_order,
+        "excluded_fraction": alignment.excluded_fraction(rows),
+        "structural_metrics": StructuralMetrics(alignment).evaluate(
+            rows,
+            ocr_units,
+            reference_units,
+            reading_order,
+            structure_report=data.get("structure_report"),
+            math_report=data.get("math_report"),
+            taxonomy_report=data.get("taxonomy_report"),
+            document_name=data.get("document_name", "document"),
+        ),
+    }
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return destination

@@ -1,8 +1,8 @@
 """Compatibility API for mathematical metrics implemented in ``paper_OOP``."""
 
-import paper_OOP.evaluation.math_evaluation as _math
-from paper_OOP.evaluation.cer_evaluation import CerEvaluator, _text_script_records
-from paper_OOP.evaluation.math_evaluation import (
+import paper_OOP.evaluation.metrics.math_evaluation as _math
+from paper_OOP.evaluation.metrics.cer_evaluation import CerEvaluator, _text_script_records
+from paper_OOP.evaluation.metrics.math_evaluation import (
     MathEvaluator,
     MathExpressionComparator,
     MathExpressionExtractor,

@@ -1,8 +1,6 @@
 """Shared fuzzy sequence matching and explicit fallback metadata."""
 
 from __future__ import annotations
-
-
 from difflib import SequenceMatcher
 import re
 import unicodedata

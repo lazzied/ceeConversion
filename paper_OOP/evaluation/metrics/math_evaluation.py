@@ -1,14 +1,16 @@
 """LaTeX extraction, SymPy parsing, and multi-level mathematical evaluation."""
 
 from __future__ import annotations
+import json
 import re
 from collections import Counter
+from pathlib import Path
 from sympy import And, Basic, Contains, Eq, FiniteSet, Function, Interval, Not, S, Tuple, srepr, simplify
 from sympy import GreaterThan, LessThan, StrictGreaterThan, StrictLessThan
 from sympy.logic.boolalg import Xor
 from sympy.parsing.latex import parse_latex
-from paper_OOP.tokenizer import MathSpanExtractor
-from .edit_distance import edit_alignment
+from paper_OOP.utility.tokenizer import MathSpanExtractor
+from ...utility.edit_distance import edit_alignment
 
 
 class MathExpressionExtractor:
@@ -436,6 +438,18 @@ class MathEvaluator:
             "equations": equations,
             "rules": "SymPy parses expressions; expressions are equivalent when simplify(reference - OCR) == 0; equalities and inequalities compare both sides and allow side reversal with the corresponding inverse relation. Symbols are unconstrained. Unsupported or malformed LaTeX remains a parsing failure.",
         }
+
+
+def main(input_path: Path, output_path: Path) -> Path:
+    """Evaluate aligned math from JSON and write the report."""
+    source, destination = Path(input_path), Path(output_path)
+    data = json.loads(source.read_text(encoding="utf-8"))
+    rows = data if isinstance(data, list) else data["rows"]
+    variant = "raw" if isinstance(data, list) else data.get("variant", "raw")
+    report = MathEvaluator().evaluate(rows, variant=variant)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return destination
 
 
 # Compatibility functions delegate to the focused services above.

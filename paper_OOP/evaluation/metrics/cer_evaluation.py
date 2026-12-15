@@ -1,10 +1,12 @@
 """Character-level evaluation for aligned prose units."""
 
 from collections import Counter, defaultdict
+import json
+from pathlib import Path
 import unicodedata
 
-from paper_OOP.tokenizer import CJK_CHAR, MathSpanExtractor
-from .edit_distance import edit_alignment
+from paper_OOP.utility.tokenizer import CJK_CHAR, MathSpanExtractor
+from ...utility.edit_distance import edit_alignment
 
 _MATH_SPANS = MathSpanExtractor()
 
@@ -229,3 +231,19 @@ class CerEvaluator:
             {"gold": gold, "ocr": ocr, "category": category, "count": count}
             for (gold, ocr, category), count in confusion.most_common(limit)
         ]
+
+
+def main(input_path: Path, output_path: Path) -> Path:
+    """Evaluate CER from an alignment JSON file and write the report."""
+    source, destination = Path(input_path), Path(output_path)
+    data = json.loads(source.read_text(encoding="utf-8"))
+    if isinstance(data, list):
+        rows, ocr_units, reference_units = data, None, None
+    else:
+        rows = data["rows"]
+        ocr_units = data.get("ocr_units")
+        reference_units = data.get("reference_units")
+    report = CerEvaluator().evaluate(rows, ocr_units, reference_units)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return destination

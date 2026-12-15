@@ -2,13 +2,13 @@
 
 from collections import Counter, defaultdict
 
-from paper_OOP.error_taxonomy import (
+from paper_OOP.evaluation.error_taxonomy import (
     DELIMITERS,
     GREEK_CHARS,
     GREEK_COMMANDS,
     MATH_OPERATORS,
 )
-from .cer_evaluation import CerEvaluator
+from .metrics.cer_evaluation import CerEvaluator
 
 
 class ErrorBreakdown:
@@ -65,12 +65,10 @@ class ErrorBreakdown:
             },
         }
         if ocr_units is not None and reference_units is not None:
-            report["top_50_character_confusions"] = self.confusion_table(rows, ocr_units, reference_units)
+            report["top_50_character_confusions"] = CerEvaluator().confusion_table(
+                rows, ocr_units, reference_units
+            )
         return report
-
-    def confusion_table(self, rows, ocr_units, reference_units, limit=50):
-        """Return the top gold-to-OCR character substitutions."""
-        return CerEvaluator().confusion_table(rows, ocr_units, reference_units, limit)
 
     @staticmethod
     def math_subtype(token):

@@ -1,13 +1,13 @@
 """Hierarchical OCR/reference unit alignment services."""
 
 from __future__ import annotations
-
-from paper_OOP.alignment_core import (
+import json
+from pathlib import Path
+from paper_OOP.utility.fuzzy_matching import (
     SIMILARITY_BACKEND, align_questions, matching_stage,
     monotonic_alignment, similarity,
 )
 from paper_OOP.dataclasses import AlignmentOperation, UnitAlignment
-from paper_OOP.unit_extraction import UnitExtractor, flatten_questions
 
 
 class MonotonicSequenceAligner:
@@ -178,10 +178,9 @@ def _unmatched_question_units(group):
 
 
 class UnitAligner:
-    """Orchestrate document extraction and hierarchical unit matching."""
-    def __init__(self, extractor=None, questions=None, subquestions=None,
+    """Orchestrate hierarchical matching over extracted unit indexes."""
+    def __init__(self, questions=None, subquestions=None,
                  equations=None, blocks=None, result_builder=None):
-        self.extractor = extractor or UnitExtractor()
         builder = result_builder or AlignmentResultBuilder()
         self.questions = questions or QuestionMatcher()
         self.subquestions = subquestions or SubQuestionMatcher(result_builder=builder)
@@ -189,11 +188,14 @@ class UnitAligner:
         self.blocks = blocks or ContentBlockMatcher(result_builder=builder)
         self.results = builder
 
-    def align(self, ocr_document, gold_document, *, min_similarity=0.35):
-        ocr_index = self.extractor.extract(ocr_document).to_dict()
-        gold_index = self.extractor.extract(gold_document).to_dict()
-        ocr_questions = _flatten_document(ocr_document)
-        gold_questions = _flatten_document(gold_document)
+    def align(self, ocr_index, gold_index, *, min_similarity=0.35):
+        """Align two serialized ``DocumentUnitIndex`` mappings."""
+        ocr_questions = [dict(question, stem=question.get("text", ""),
+                              _unit_id=question["unit_id"])
+                        for question in ocr_index["questions"]]
+        gold_questions = [dict(question, stem=question.get("text", ""),
+                               _unit_id=question["unit_id"])
+                          for question in gold_index["questions"]]
         question_pairs = self.questions.align(ocr_questions, gold_questions, min_similarity)
         rows = []
         for pair in question_pairs:
@@ -224,41 +226,20 @@ class UnitAligner:
         return [row.to_dict() if isinstance(row, UnitAlignment) else row for row in rows]
 
 
-def _flatten_document(document):
-    """Expose flattened questions through the compatibility extractor API."""
-    return flatten_questions(document)
-
-
-def _unit_pair(ocr, gold, method, *, parent_fallback=False, matched=True, min_similarity=0.30):
-    """Compatibility wrapper for building one serialized alignment row."""
-    return AlignmentResultBuilder(min_similarity).build(
-        ocr, gold, method, parent_fallback=parent_fallback, matched=matched,
-    ).to_dict()
-
-
-def _align_lists(ocr_units, gold_units, *, method, score_fn=None, min_similarity=0.30, parent_fallback=False):
-    """Compatibility wrapper for monotonic scoped-list alignment."""
-    return [row.to_dict() for row in _SequenceMatcher(
-        result_builder=AlignmentResultBuilder(min_similarity)
-    ).align(ocr_units, gold_units, method=method, score_fn=score_fn,
-            min_similarity=min_similarity, parent_fallback=parent_fallback)]
-
-
-def _block_score(ocr, gold):
-    return BlockSimilarity().score(ocr, gold)
-
-
-def _subquestion_pairs(ocr_subs, gold_subs, parent_fallback=False):
-    rows, _ = SubQuestionMatcher().align(ocr_subs, gold_subs, parent_fallback=parent_fallback)
-    return [row.to_dict() for row in rows]
-
-
-def _align_question_equations(ocr_group, gold_group, sub_map, min_similarity):
-    return [row.to_dict() for row in EquationMatcher().align(
-        ocr_group["display_equations"], gold_group["display_equations"], sub_map, min_similarity,
-    )]
-
-
 def align_documents(ocr_document, gold_document, *, min_similarity=0.35):
-    """Compatibility API returning the established list of alignment dictionaries."""
+    """Align two serialized unit indexes and return alignment rows."""
     return UnitAligner().align(ocr_document, gold_document, min_similarity=min_similarity)
+
+
+def main(ocr_path: Path, gold_path: Path, output_path: Path,
+         *, min_similarity: float = 0.35) -> Path:
+    """Align two extracted unit-index JSON files and save the results as JSON."""
+    ocr_source, gold_source, destination = map(Path, (ocr_path, gold_path, output_path))
+    ocr_document = json.loads(ocr_source.read_text(encoding="utf-8"))
+    gold_document = json.loads(gold_source.read_text(encoding="utf-8"))
+    rows = align_documents(ocr_document, gold_document, min_similarity=min_similarity)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return destination

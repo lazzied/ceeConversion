@@ -1,6 +1,6 @@
 """Compatibility imports for structure reports implemented in ``paper_OOP``."""
 
-from paper_OOP import structure_alignment as _implementation
+from paper_OOP.evaluation.comparison import structure_comparison as _implementation
 
 PROJECT_ROOT = _implementation.PROJECT_ROOT
 SIMILARITY_BACKEND = _implementation.SIMILARITY_BACKEND

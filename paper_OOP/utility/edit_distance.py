@@ -1,12 +1,13 @@
 """Shared ordered edit alignment for evaluation records."""
 
 
-def edit_alignment(reference, hypothesis):
+def edit_alignment(reference, hypothesis, *, include_matches=False):
     """Return edits, Levenshtein distance, and reference length.
 
     Each item is a mapping with ``token`` and optional ``category`` fields.
     Exact matches cost zero; substitutions, insertions, and deletions cost one.
     Ties prefer a diagonal edit, then deletion, then insertion.
+    Set ``include_matches`` to retain unchanged records in the returned path.
     """
     n, m = len(reference), len(hypothesis)
     costs = [[0] * (m + 1) for _ in range(n + 1)]
@@ -31,7 +32,7 @@ def edit_alignment(reference, hypothesis):
         operation = steps[i][j]
         if operation in {"match", "substitution"}:
             gold, ocr = reference[i - 1], hypothesis[j - 1]
-            if operation != "match":
+            if operation != "match" or include_matches:
                 edits.append({
                     "operation": operation,
                     "category": gold.get("category") or ocr.get("category"),
