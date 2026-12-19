@@ -380,25 +380,38 @@ class MathEvaluator:
     def evaluate(self, rows, *, variant):
         """Evaluate aligned equations using the configured math services."""
         equations = []
+        has_equation_units = any(
+            row.get("unit_type") in {"inline_equation", "display_equation"}
+            for row in rows
+        )
         for index, row in enumerate(rows):
             kind = row.get("unit_type")
             location = row.get("gold_unit_id") or row.get("ocr_unit_id") or f"row[{index + 1}]"
             if kind in {"figure", "table", "table_cell"}:
                 continue
-            # Display equations are extracted as their own aligned units. Skip their
-            # duplicate appearance in a containing question/block text.
-            if kind == "display_equation":
-                ref = [{"delimiter": "$$", "expression": row.get("gold_text") or ""}] if row.get("gold_unit_id") else []
-                hyp = [{"delimiter": "$$", "expression": row.get("ocr_text") or ""}] if row.get("ocr_unit_id") else []
+            # Equation units carry source IDs and prevent them being counted
+            # again inside their parent text unit.
+            if kind in {"inline_equation", "display_equation"}:
+                delimiter = "$$" if kind == "display_equation" else "$"
+                ref = [{"delimiter": delimiter, "expression": row.get("gold_text") or ""}] if row.get("gold_unit_id") else []
+                hyp = [{"delimiter": delimiter, "expression": row.get("ocr_text") or ""}] if row.get("ocr_unit_id") else []
+            elif has_equation_units:
+                continue
             else:
                 ref = self.extractor.extract(row.get("gold_text"), inline_only=True) if row.get("gold_unit_id") else []
                 hyp = self.extractor.extract(row.get("ocr_text"), inline_only=True) if row.get("ocr_unit_id") else []
             if not ref and not hyp:
                 continue
-            equations.extend(self._evaluate_expression_lists(
+            records = self._evaluate_expression_lists(
                 ref, hyp, location, variant,
                 equation_type="display_equation" if kind == "display_equation" else "inline_equation",
-            ))
+            )
+            for record in records:
+                record["ocr_unit_id"] = row.get("ocr_unit_id") if kind in {"inline_equation", "display_equation"} else None
+                record["gold_unit_id"] = row.get("gold_unit_id") if kind in {"inline_equation", "display_equation"} else None
+                record["ocr_parent_unit_id"] = row.get("ocr_parent_id")
+                record["gold_parent_unit_id"] = row.get("gold_parent_id")
+            equations.extend(records)
 
         counts = Counter(record["status"] for record in equations)
         parse_failures = [record for record in equations if record["status"] == "parsing_failure"]

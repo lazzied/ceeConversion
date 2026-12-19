@@ -268,6 +268,27 @@ class StructuralMetrics:
         }
 
 
+def build_structure_evaluation_input(ocr_document_path, reference_document_path,
+                                    alignment_path, structure_report_path,
+                                    output_path, *, document_name="exam"):
+    """Combine alignment rows and structural findings for the structure evaluator."""
+    payload = {
+        "rows": json.loads(Path(alignment_path).read_text(encoding="utf-8")),
+        "ocr_document": json.loads(Path(ocr_document_path).read_text(encoding="utf-8")),
+        "reference_document": json.loads(Path(reference_document_path).read_text(encoding="utf-8")),
+        "structure_report": json.loads(Path(structure_report_path).read_text(encoding="utf-8")),
+        "document_name": document_name,
+    }
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    
+    destination.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return destination
+
+
 def main(input_path: Path, output_path: Path) -> Path:
     """Evaluate structural alignment from a JSON bundle and write the report.
 

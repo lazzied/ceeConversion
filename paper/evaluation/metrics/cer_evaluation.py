@@ -7,6 +7,7 @@ import unicodedata
 
 from paper.utility.tokenizer import CJK_CHAR, MathSpanExtractor
 from ...utility.edit_distance import edit_alignment
+from ...unit_extraction import unit_lookup
 
 _MATH_SPANS = MathSpanExtractor()
 
@@ -231,6 +232,25 @@ class CerEvaluator:
             {"gold": gold, "ocr": ocr, "category": category, "count": count}
             for (gold, ocr, category), count in confusion.most_common(limit)
         ]
+
+
+def build_cjk_evaluation_input(ocr_document_path, reference_document_path,
+                              alignment_path, output_path):
+    """Build the rows and unit maps consumed by CJK evaluation."""
+    ocr_document = json.loads(Path(ocr_document_path).read_text(encoding="utf-8"))
+    reference_document = json.loads(Path(reference_document_path).read_text(encoding="utf-8"))
+    payload = {
+        "rows": json.loads(Path(alignment_path).read_text(encoding="utf-8")),
+        "ocr_units": unit_lookup(ocr_document),
+        "reference_units": unit_lookup(reference_document),
+    }
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return destination
 
 
 def main(input_path: Path, output_path: Path) -> Path:

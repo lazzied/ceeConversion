@@ -1,0 +1,560 @@
+{
+  "question_pair_count": 23,
+  "unit_counts": {
+    "ocr": {
+      "choice": 47,
+      "display_equation": 43,
+      "figure": 5,
+      "inline_equation": 91,
+      "question": 23,
+      "statement": 4,
+      "sub_question": 14,
+      "table": 2,
+      "table_cell": 29,
+      "text": 6
+    },
+    "reference": {
+      "choice": 48,
+      "display_equation": 40,
+      "figure": 5,
+      "inline_equation": 152,
+      "question": 23,
+      "statement": 4,
+      "sub_question": 14,
+      "table": 3,
+      "table_cell": 37,
+      "text": 3
+    }
+  },
+  "error_counts": {
+    "block_missing_in_ocr": 10,
+    "extra_block_in_ocr": 4,
+    "question_number_mismatch": 1,
+    "section_heading_missing_in_ocr": 1,
+    "table_missing_in_ocr": 1
+  },
+  "questions": [
+    {
+      "ocr_unit_id": "s1.q1",
+      "gold_unit_id": "s1.q1",
+      "ocr_question": 1,
+      "reference_question": 1,
+      "ocr_question_number": 1,
+      "reference_question_number": 1,
+      "ocr_ordinal": 1,
+      "reference_ordinal": 1,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q2",
+      "gold_unit_id": "s1.q2",
+      "ocr_question": 2,
+      "reference_question": 2,
+      "ocr_question_number": 2,
+      "reference_question_number": 2,
+      "ocr_ordinal": 2,
+      "reference_ordinal": 2,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q3",
+      "gold_unit_id": "s1.q3",
+      "ocr_question": 3,
+      "reference_question": 3,
+      "ocr_question_number": 3,
+      "reference_question_number": 3,
+      "ocr_ordinal": 3,
+      "reference_ordinal": 3,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q4",
+      "gold_unit_id": "s1.q4",
+      "ocr_question": 4,
+      "reference_question": 4,
+      "ocr_question_number": 4,
+      "reference_question_number": 4,
+      "ocr_ordinal": 4,
+      "reference_ordinal": 4,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q5",
+      "gold_unit_id": "s1.q5",
+      "ocr_question": 5,
+      "reference_question": 5,
+      "ocr_question_number": 5,
+      "reference_question_number": 5,
+      "ocr_ordinal": 5,
+      "reference_ordinal": 5,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q6",
+      "gold_unit_id": "s1.q6",
+      "ocr_question": 6,
+      "reference_question": 6,
+      "ocr_question_number": 6,
+      "reference_question_number": 6,
+      "ocr_ordinal": 6,
+      "reference_ordinal": 6,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q7",
+      "gold_unit_id": "s1.q7",
+      "ocr_question": 7,
+      "reference_question": 7,
+      "ocr_question_number": 7,
+      "reference_question_number": 7,
+      "ocr_ordinal": 7,
+      "reference_ordinal": 7,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q8",
+      "gold_unit_id": "s1.q8",
+      "ocr_question": 3,
+      "reference_question": 8,
+      "ocr_question_number": 3,
+      "reference_question_number": 8,
+      "ocr_ordinal": 8,
+      "reference_ordinal": 8,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": [
+        {
+          "type": "question_number_mismatch",
+          "location": "question",
+          "detail": {
+            "ocr": 3,
+            "reference": 8
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[0]",
+          "detail": {
+            "kind": "choice",
+            "unit_id": "s1.q8.block1",
+            "parent_unit_id": "s1.q8"
+          }
+        },
+        {
+          "type": "extra_block_in_ocr",
+          "location": "block[2]",
+          "detail": {
+            "kind": "choice",
+            "unit_id": "s1.q8.block3",
+            "parent_unit_id": "s1.q8"
+          }
+        },
+        {
+          "type": "extra_block_in_ocr",
+          "location": "block[4]",
+          "detail": {
+            "kind": "text",
+            "unit_id": "s1.q8.block5",
+            "parent_unit_id": "s1.q8"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[3]",
+          "detail": {
+            "kind": "choice",
+            "unit_id": "s1.q8.block4",
+            "parent_unit_id": "s1.q8"
+          }
+        }
+      ]
+    },
+    {
+      "ocr_unit_id": "s1.q9",
+      "gold_unit_id": "s1.q9",
+      "ocr_question": 9,
+      "reference_question": 9,
+      "ocr_question_number": 9,
+      "reference_question_number": 9,
+      "ocr_ordinal": 9,
+      "reference_ordinal": 9,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q10",
+      "gold_unit_id": "s1.q10",
+      "ocr_question": 10,
+      "reference_question": 10,
+      "ocr_question_number": 10,
+      "reference_question_number": 10,
+      "ocr_ordinal": 10,
+      "reference_ordinal": 10,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q11",
+      "gold_unit_id": "s1.q11",
+      "ocr_question": 11,
+      "reference_question": 11,
+      "ocr_question_number": 11,
+      "reference_question_number": 11,
+      "ocr_ordinal": 11,
+      "reference_ordinal": 11,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s1.q12",
+      "gold_unit_id": "s1.q12",
+      "ocr_question": 12,
+      "reference_question": 12,
+      "ocr_question_number": 12,
+      "reference_question_number": 12,
+      "ocr_ordinal": 12,
+      "reference_ordinal": 12,
+      "ocr_section": "一、单选题",
+      "reference_section": "单选题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s2.q1",
+      "gold_unit_id": "s2.q1",
+      "ocr_question": 13,
+      "reference_question": 13,
+      "ocr_question_number": 13,
+      "reference_question_number": 13,
+      "ocr_ordinal": 13,
+      "reference_ordinal": 13,
+      "ocr_section": "二、填空题",
+      "reference_section": "填空题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s2.q2",
+      "gold_unit_id": "s2.q2",
+      "ocr_question": 14,
+      "reference_question": 14,
+      "ocr_question_number": 14,
+      "reference_question_number": 14,
+      "ocr_ordinal": 14,
+      "reference_ordinal": 14,
+      "ocr_section": "二、填空题",
+      "reference_section": "填空题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s2.q3",
+      "gold_unit_id": "s2.q3",
+      "ocr_question": 15,
+      "reference_question": 15,
+      "ocr_question_number": 15,
+      "reference_question_number": 15,
+      "ocr_ordinal": 15,
+      "reference_ordinal": 15,
+      "ocr_section": "二、填空题",
+      "reference_section": "填空题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s2.q4",
+      "gold_unit_id": "s2.q4",
+      "ocr_question": 16,
+      "reference_question": 16,
+      "ocr_question_number": 16,
+      "reference_question_number": 16,
+      "ocr_ordinal": 16,
+      "reference_ordinal": 16,
+      "ocr_section": "二、填空题",
+      "reference_section": "填空题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s3.q1",
+      "gold_unit_id": "s3.q1",
+      "ocr_question": 17,
+      "reference_question": 17,
+      "ocr_question_number": 17,
+      "reference_question_number": 17,
+      "ocr_ordinal": 17,
+      "reference_ordinal": 17,
+      "ocr_section": "三、解答题",
+      "reference_section": "解答题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s3.q2",
+      "gold_unit_id": "s3.q2",
+      "ocr_question": 18,
+      "reference_question": 18,
+      "ocr_question_number": 18,
+      "reference_question_number": 18,
+      "ocr_ordinal": 18,
+      "reference_ordinal": 18,
+      "ocr_section": "三、解答题",
+      "reference_section": "解答题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": [
+        {
+          "type": "table_missing_in_ocr",
+          "location": "block[6]",
+          "detail": {
+            "kind": "table",
+            "unit_id": "s3.q2.table7",
+            "parent_unit_id": "s3.q2"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[6].cell[0]",
+          "detail": {
+            "kind": "table_cell",
+            "unit_id": "s3.q2.table7.cell1",
+            "parent_unit_id": "s3.q2.table7"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[6].cell[1]",
+          "detail": {
+            "kind": "table_cell",
+            "unit_id": "s3.q2.table7.cell2",
+            "parent_unit_id": "s3.q2.table7"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[6].cell[2]",
+          "detail": {
+            "kind": "table_cell",
+            "unit_id": "s3.q2.table7.cell3",
+            "parent_unit_id": "s3.q2.table7"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[6].cell[3]",
+          "detail": {
+            "kind": "table_cell",
+            "unit_id": "s3.q2.table7.cell4",
+            "parent_unit_id": "s3.q2.table7"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[6].cell[4]",
+          "detail": {
+            "kind": "table_cell",
+            "unit_id": "s3.q2.table7.cell5",
+            "parent_unit_id": "s3.q2.table7"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[6].cell[5]",
+          "detail": {
+            "kind": "table_cell",
+            "unit_id": "s3.q2.table7.cell6",
+            "parent_unit_id": "s3.q2.table7"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[6].cell[6]",
+          "detail": {
+            "kind": "table_cell",
+            "unit_id": "s3.q2.table7.cell7",
+            "parent_unit_id": "s3.q2.table7"
+          }
+        },
+        {
+          "type": "block_missing_in_ocr",
+          "location": "block[6].cell[7]",
+          "detail": {
+            "kind": "table_cell",
+            "unit_id": "s3.q2.table7.cell8",
+            "parent_unit_id": "s3.q2.table7"
+          }
+        },
+        {
+          "type": "extra_block_in_ocr",
+          "location": "block[6]",
+          "detail": {
+            "kind": "text",
+            "unit_id": "s3.q2.block7",
+            "parent_unit_id": "s3.q2"
+          }
+        },
+        {
+          "type": "extra_block_in_ocr",
+          "location": "block[7]",
+          "detail": {
+            "kind": "text",
+            "unit_id": "s3.q2.block8",
+            "parent_unit_id": "s3.q2"
+          }
+        }
+      ]
+    },
+    {
+      "ocr_unit_id": "s3.q3",
+      "gold_unit_id": "s3.q3",
+      "ocr_question": 19,
+      "reference_question": 19,
+      "ocr_question_number": 19,
+      "reference_question_number": 19,
+      "ocr_ordinal": 19,
+      "reference_ordinal": 19,
+      "ocr_section": "三、解答题",
+      "reference_section": "解答题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s3.q4",
+      "gold_unit_id": "s3.q4",
+      "ocr_question": 20,
+      "reference_question": 20,
+      "ocr_question_number": 20,
+      "reference_question_number": 20,
+      "ocr_ordinal": 20,
+      "reference_ordinal": 20,
+      "ocr_section": "三、解答题",
+      "reference_section": "解答题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "exact_text",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s3.q5",
+      "gold_unit_id": "s3.q5",
+      "ocr_question": 21,
+      "reference_question": 21,
+      "ocr_question_number": 21,
+      "reference_question_number": 21,
+      "ocr_ordinal": 21,
+      "reference_ordinal": 21,
+      "ocr_section": "三、解答题",
+      "reference_section": "解答题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    },
+    {
+      "ocr_unit_id": "s3.q6",
+      "gold_unit_id": "s4.q1",
+      "ocr_question": 22,
+      "reference_question": 22,
+      "ocr_question_number": 22,
+      "reference_question_number": 22,
+      "ocr_ordinal": 22,
+      "reference_ordinal": 22,
+      "ocr_section": "三、解答题",
+      "reference_section": "选考题：解答题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": [
+        {
+          "type": "section_heading_missing_in_ocr",
+          "location": "section_heading",
+          "detail": {
+            "ocr": "三、解答题",
+            "reference": "选考题：解答题"
+          }
+        }
+      ]
+    },
+    {
+      "ocr_unit_id": "s3.q7",
+      "gold_unit_id": "s4.q2",
+      "ocr_question": 23,
+      "reference_question": 23,
+      "ocr_question_number": 23,
+      "reference_question_number": 23,
+      "ocr_ordinal": 23,
+      "reference_ordinal": 23,
+      "ocr_section": "三、解答题",
+      "reference_section": "选考题：解答题",
+      "match_method": "sequence_fuzzy",
+      "comparison_method": "similarity",
+      "used_parent_fallback": false,
+      "errors": []
+    }
+  ]
+}

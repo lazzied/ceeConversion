@@ -6,7 +6,6 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from paper.utility.fuzzy_matching import SIMILARITY_BACKEND
-from paper.evaluation.error_taxonomy import ErrorClassifier, LabeledAlignmentError
 from paper.dataclasses import (
     AlignmentEdit, AlignmentResult, SequenceRecord, UnitComparison,
 )
@@ -123,34 +122,6 @@ class UnitContentComparator:
         return rows
 
 
-class TokenAlignmentReporter:
-    """Add classified errors to alignment rows and build global error totals."""
-
-    def __init__(self, classifier=None):
-        """Use a supplied classification policy or the standard policy."""
-        self.classifier = classifier or ErrorClassifier()
-
-    def label(self, rows: list[dict]) -> tuple[list[dict], dict[str, int]]:
-        """Return flattened labeled errors and counts grouped by error class.
-
-        Each row also receives its own ``labeled_errors`` list. Only edits from
-        matched rows marked ``count_in_metrics`` contribute to the totals;
-        excluded rows remain visible for review but do not affect the counts.
-        """
-        labeled, counts = [], Counter()
-        for row in rows:
-            row_errors = []
-            for error in row.get("token_errors", []):
-                kind = self.classifier.classify(error, row["unit_type"])
-                item = LabeledAlignmentError.from_row(error, row, kind)
-                row_errors.append(item)
-                labeled.append(item)
-                if row.get("count_in_metrics", True) and row.get("operation") == "match":
-                    counts[kind] += 1
-            row["labeled_errors"] = row_errors
-        return labeled, dict(sorted(counts.items()))
-
-
 @dataclass(frozen=True)
 class ExcludedUnitSummary:
     """Count OCR/gold unit sides omitted from scoring and their share of all sides."""
@@ -201,17 +172,58 @@ class AlignmentReportWriter:
 
 
 class ContentAlignmentService:
-    """Compare pre-matched unit rows, label edits, and summarize the results."""
+    """Compare pre-matched units and summarize their raw token edits."""
 
-    def __init__(self, comparator=None, error_reporter=None):
-        """Configure content comparison and error labeling services."""
+    def __init__(self, comparator=None):
+        """Configure the unit-content comparator."""
         self.comparator = comparator or UnitContentComparator()
-        self.error_reporter = error_reporter or TokenAlignmentReporter()
 
     def compare(self, rows: list[dict]) -> dict:
-        """Compare existing matches and return enriched rows plus summaries."""
-        self.comparator.compare_rows(rows)
-        errors, error_counts = self.error_reporter.label(rows)
+        """Compare existing matches and return raw edits with their unit context."""
+        text_rows = [row for row in rows if row.get("unit_type") not in {"inline_equation", "display_equation"}]
+        self.comparator.compare_rows(text_rows)
+        errors = []
+        for row in rows:
+            # Equations are compared as complete expressions by the math
+            # evaluator. Tokenizing them here duplicates a single equation
+            # difference as many ordinary edit candidates.
+            if row.get("unit_type") in {"inline_equation", "display_equation"}:
+                row["token_alignment"] = []
+                row["token_errors"] = []
+                continue
+            path = row.get("token_alignment", [])
+            ocr_records = self.comparator.sequence_builder.token_records(
+                {"unit_type": row["unit_type"], "text": row.get("ocr_text", "")}
+            ) if row.get("ocr_unit_id") else []
+            gold_records = self.comparator.sequence_builder.token_records(
+                {"unit_type": row["unit_type"], "text": row.get("gold_text", "")}
+            ) if row.get("gold_unit_id") else []
+            for error in row.get("token_errors", []):
+                path_index = next((
+                    index for index, item in enumerate(path)
+                    if item.get("operation") == error.get("operation")
+                    and item.get("gold_index") == error.get("gold_index")
+                    and item.get("ocr_index") == error.get("ocr_index")
+                ), None)
+                preceding = path[:path_index] if path_index is not None else []
+                gold_cursor = sum(item.get("gold") is not None for item in preceding)
+                ocr_cursor = sum(item.get("ocr") is not None for item in preceding)
+                gold_context = _render_context(
+                    gold_records, error.get("gold_index"), gold_cursor
+                )
+                ocr_context = _render_context(
+                    ocr_records, error.get("ocr_index"), ocr_cursor
+                )
+                errors.append({
+                    **error,
+                    "gold_context": gold_context,
+                    "ocr_context": ocr_context,
+                    "ocr_unit_id": row.get("ocr_unit_id"),
+                    "gold_unit_id": row.get("gold_unit_id"),
+                    "match_method": row.get("match_method"),
+                    "used_parent_fallback": row.get("used_parent_fallback", False),
+                    "excluded": row.get("excluded", False),
+                })
         methods = Counter(row["match_method"] for row in rows)
         comparisons = Counter(row.get("comparison_method", "unknown") for row in rows)
         return {
@@ -219,8 +231,24 @@ class ContentAlignmentService:
             "excluded": ExcludedUnitSummary.from_rows(rows).to_dict(),
             "match_method_counts": dict(sorted(methods.items())),
             "comparison_method_counts": dict(sorted(comparisons.items())),
-            "error_counts": error_counts, "errors": errors, "unit_alignments": rows,
+            "error_count": len(errors), "errors": errors, "unit_alignments": rows,
         }
+
+
+def _render_context(records, token_index, insertion_cursor, width=10):
+    """Render a one-line context window centered on the changed token or gap."""
+    center = token_index if token_index is not None else insertion_cursor
+    start = max(0, center - width)
+    end = min(len(records), center + width + (token_index is not None))
+    selected = records[start:end]
+    rendered = ""
+    previous_category = None
+    for record in selected:
+        if previous_category == record.category == "latin_text":
+            rendered += " "
+        rendered += record.token
+        previous_category = record.category
+    return rendered
 
 
 def _record(item):
@@ -259,7 +287,7 @@ def main(input_path: Path, output_path: Path) -> Path:
             "excluded",
             "match_method_counts",
             "comparison_method_counts",
-            "error_counts",
+            "error_count",
         )
     }
     AlignmentReportWriter().write_report(destination, summary)

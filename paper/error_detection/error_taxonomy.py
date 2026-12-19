@@ -1,4 +1,3 @@
-
 # error txonomy will be here
 """Classify unit-alignment edits and attach their report context."""
 

@@ -1,6 +1,7 @@
 """Compare document structure from extracted units and their alignment."""
 from __future__ import annotations
 import json
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,6 +29,12 @@ def _unit_map(index):
     return {unit.unit_id: unit for unit in index.all_units()}
 
 
+def _section_key(value):
+    """Ignore an optional Chinese section ordinal when comparing headings."""
+    value = re.sub(r"^\s*[一二三四五六七八九十]+\s*[、.．:：)]\s*", "", str(value or ""))
+    return re.sub(r"\s+", "", value)
+
+
 class StructureComparator:
     """Build structural findings using alignment decisions as the pair source."""
 
@@ -38,6 +45,8 @@ class StructureComparator:
         gold_questions = {unit.unit_id: unit for unit in inputs.gold_units.questions}
         details = []
         errors = defaultdict(int)
+        previous_ocr_section = None
+        previous_gold_section = None
 
         # Question pairs are selected by the matching stage. Do not realign them here.
         for row in rows:
@@ -46,6 +55,8 @@ class StructureComparator:
             op, oid, gid = row.get("operation"), row.get("ocr_unit_id"), row.get("gold_unit_id")
             ocr_q, gold_q = ocr_questions.get(oid), gold_questions.get(gid)
             question_result = {
+                "ocr_unit_id": oid,
+                "gold_unit_id": gid,
                 "ocr_question": getattr(ocr_q, "number", None),
                 "reference_question": getattr(gold_q, "number", None),
                 "ocr_question_number": getattr(ocr_q, "number", None),
@@ -64,6 +75,24 @@ class StructureComparator:
                     "type": "question_number_mismatch", "location": "question",
                     "detail": {"ocr": ocr_q.number, "reference": gold_q.number},
                 })
+            if (op in {"match", "excluded_low_similarity"} and ocr_q and gold_q
+                    and _section_key(ocr_q.section) != _section_key(gold_q.section)):
+                missing_in_ocr = (
+                    previous_ocr_section is not None
+                    and _section_key(ocr_q.section) == _section_key(previous_ocr_section)
+                    and _section_key(gold_q.section) != _section_key(previous_gold_section)
+                )
+                repeated_mismatch = (
+                    previous_ocr_section is not None
+                    and _section_key(ocr_q.section) == _section_key(previous_ocr_section)
+                    and _section_key(gold_q.section) == _section_key(previous_gold_section)
+                )
+                if not repeated_mismatch:
+                    question_result["errors"].append({
+                        "type": "section_heading_missing_in_ocr" if missing_in_ocr else "section_heading_mismatch",
+                        "location": "section_heading",
+                        "detail": {"ocr": ocr_q.section, "reference": gold_q.section},
+                    })
             elif op in {"ocr_only", "gold_only"}:
                 finding_type = "extra_question_in_ocr" if op == "ocr_only" else "question_missing_in_ocr"
                 question_result["errors"].append({"type": finding_type, "location": "question",
@@ -71,6 +100,8 @@ class StructureComparator:
             for error in question_result["errors"]:
                 errors[error["type"]] += 1
             details.append(question_result)
+            if ocr_q and gold_q:
+                previous_ocr_section, previous_gold_section = ocr_q.section, gold_q.section
 
         # Alignment rows provide exact pair and order decisions. Indexes retain
         # dimensions, parent links, and any units omitted from the match output.
@@ -85,11 +116,15 @@ class StructureComparator:
         positions = defaultdict(list)
         for row in rows:
             op, kind = row.get("operation"), row.get("unit_type")
-            if kind == "question":
+            if kind == "question" or kind in {"inline_equation", "display_equation"}:
                 continue
             if op in {"ocr_only", "gold_only"}:
                 side = "ocr" if op == "ocr_only" else "gold"
                 unit = (ocr_units if side == "ocr" else gold_units).get(row.get("ocr_unit_id") if side == "ocr" else row.get("gold_unit_id"))
+                if kind in {"inline_equation", "display_equation"}:
+                    # Equation presence and content are evaluated by the math
+                    # report, which retains equation IDs and source locations.
+                    continue
                 finding_type = {
                     ("ocr", "table"): "unexpected_table", ("gold", "table"): "table_missing_in_ocr",
                     ("ocr", "figure"): "unexpected_figure", ("gold", "figure"): "figure_missing_in_ocr",

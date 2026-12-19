@@ -2,13 +2,18 @@
 
 from collections import Counter, defaultdict
 
-from paper.evaluation.error_taxonomy import (
-    DELIMITERS,
-    GREEK_CHARS,
-    GREEK_COMMANDS,
-    MATH_OPERATORS,
-)
-from .metrics.cer_evaluation import CerEvaluator
+from paper.evaluation.metrics.cer_evaluation import CerEvaluator
+
+GREEK_COMMANDS = {
+    "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta",
+    "theta", "vartheta", "iota", "kappa", "lambda", "mu", "nu", "xi", "pi",
+    "varpi", "rho", "varrho", "sigma", "varsigma", "tau", "upsilon", "phi",
+    "varphi", "chi", "psi", "omega", "Gamma", "Delta", "Theta", "Lambda",
+    "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega",
+}
+GREEK_CHARS = set("αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ")
+MATH_OPERATORS = set("+-−–×·*/÷=<>≤≥≠≈∼∝±∓")
+DELIMITERS = set("{}[]()|\\$")
 
 
 class ErrorBreakdown:

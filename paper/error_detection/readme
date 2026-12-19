@@ -1,0 +1,27 @@
+here we detect real errors ; here happens the classification; and extract real errors
+this helped us improve normalization
+then we pass ocr errors to LLM or we train an AI ( before this part we need to run the pipeline on all documents) ? we will try both.
+final step is running it on physics exams
++report
+(by sunday)
+
+then move on to translation.
++report
+(by next sunday)
+
+then learn from the results; and implement it on all selected countries
+(by 2nd sunday)
+
+launch the website
+(3Rd week)
+add classification system
+(4th week)
+
+add quest generation
+(5th week)
+
+get the dataaa !!
+(6th week)
+
+
+

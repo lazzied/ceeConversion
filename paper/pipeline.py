@@ -4,15 +4,21 @@ import json
 from pathlib import Path
 from paper.evaluation.comparison.structure_comparison import StructureComparisonInput, _read_index, compare_structure
 from paper.evaluation.comparison.unit_comparison import AlignmentReportWriter, run_token_alignment
-from paper.evaluation.metrics.cer_evaluation import CerEvaluator
+from paper.evaluation.metrics.cer_evaluation import CerEvaluator, build_cjk_evaluation_input
 from paper.evaluation.metrics.math_evaluation import MathEvaluator
-from paper.evaluation.metrics.structure_evaluation import AlignmentMetrics, StructuralMetrics
+from paper.evaluation.metrics.structure_evaluation import (
+    AlignmentMetrics,
+    StructuralMetrics,
+    build_structure_evaluation_input,
+)
 from paper.utility.helper import ExamSerializer
 from paper.latex_to_markdown import convert_tex
 from paper.normalize_markdown import normalize_markdown
 from paper.segmentation import ExamMarkdownParser
 from paper.unit_extraction import UnitExtractor, unit_lookup
 from paper.unit_matching import align_documents 
+from paper.evaluation.summary_report import SummaryReport
+from paper.error_detection.sample_preparation import TrainingSamplePreparer
 
 gold_path= "paper/input/national_paper_a_liberal.tex"
 ocr_path= "paper/input/exam.md"
@@ -159,103 +165,126 @@ def evaluate_cjk(input_path, output_path):
     destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return destination
 
-def build_structure_evaluation_input(ocr_document_path, reference_document_path,
-                                   alignment_path, structure_report_path,
-                                   output_path, *, document_name="exam"):
-    """Combine alignment rows and structural findings for evaluate_structure."""
-    payload = {
-        "rows": json.loads(Path(alignment_path).read_text(encoding="utf-8")),
-        "ocr_document": json.loads(Path(ocr_document_path).read_text(encoding="utf-8")),
-        "reference_document": json.loads(Path(reference_document_path).read_text(encoding="utf-8")),
-        "structure_report": json.loads(Path(structure_report_path).read_text(encoding="utf-8")),
-        "document_name": document_name,
+def organize_output_directories(output_dir: Path) -> dict:
+    """Create and return the folder layout used by the pipeline stages."""
+    root = Path(output_dir)
+    layout = {
+        "raw": root / "1_raw",
+        "normalized": root / "2_normalized",
+        "alignment": root / "3_alignment",
+        "evaluation": root / "4_evaluation",
+        "error_detection": root / "5_error_detection",
     }
-    destination = Path(output_path)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+
+    for directory in layout.values():
+        directory.mkdir(parents=True, exist_ok=True)
+
+    layout["structure_evaluation"] = layout["evaluation"] / "structure"
+    layout["math_evaluation"] = layout["evaluation"] / "math"
+    layout["cjk_evaluation"] = layout["evaluation"] / "cjk"
+    for directory in (
+        layout["structure_evaluation"],
+        layout["math_evaluation"],
+        layout["cjk_evaluation"],
+        layout["error_detection"],
+    ):
+        directory.mkdir(parents=True, exist_ok=True)
+
+    return layout
+
+
+## OCR-vs-reference pipeline
+
+def run_pipeline(*, gold_input=gold_path, ocr_input=ocr_path,
+                 output_dir="paper/output") -> dict:
+    """Run the complete raw and normalized Markdown evaluation pipeline."""
+    folders = organize_output_directories(output_dir)
+    raw = folders["raw"]
+    normalized = folders["normalized"]
+    alignment = folders["alignment"]
+
+    # ocr raw
+    #ocr_raw_md = convert_to_markdown
+    segment(ocr_input, raw / "ocr_segmentation.json")
+    extract_units(raw / "ocr_segmentation.json", raw / "ocr_units.json")
+
+    # gold raw
+    gold_raw_md = convert_to_markdown(gold_input, raw / "gold.md")
+    segment(gold_raw_md, raw / "gold_segmentation.json")
+    extract_units(raw / "gold_segmentation.json", raw / "gold_units.json")
+
+    gold_normalized_md = normalize_md(raw / "gold.md", normalized / "gold.md")
+    segment(gold_normalized_md, normalized / "gold_segmentation.json")
+    extract_units(normalized / "gold_segmentation.json", normalized / "gold_units.json")
+
+    ocr_normalized_md = normalize_md(ocr_input, normalized / "ocr.md")
+    segment(ocr_normalized_md, normalized / "ocr_segmentation.json")
+    extract_units(normalized / "ocr_segmentation.json", normalized / "ocr_units.json")
+
+    align_units(normalized / "ocr_units.json",
+                normalized / "gold_units.json",
+                alignment / "unit_alignment.json")
+    compare_units(alignment / "unit_alignment.json",
+                  alignment / "unit_report.json")
+    compare_struct(normalized / "ocr_units.json",
+                   normalized / "gold_units.json",
+                   alignment / "unit_alignment.json",
+                   alignment / "structure_report.json")
+
+    training_samples = TrainingSamplePreparer().prepare(
+        alignment / "unit_report.json",
+        alignment / "structure_report.json",
+        folders["error_detection"] / "training_samples.jsonl",
     )
-    return destination
 
-def build_cjk_evaluation_input(ocr_document_path, reference_document_path,
-                              alignment_path, output_path):
-    """Build the rows and unit maps consumed by evaluate_cjk."""
-    ocr_document = json.loads(Path(ocr_document_path).read_text(encoding="utf-8"))
-    reference_document = json.loads(Path(reference_document_path).read_text(encoding="utf-8"))
-    payload = {
-        "rows": json.loads(Path(alignment_path).read_text(encoding="utf-8")),
-        "ocr_units": unit_lookup(ocr_document),
-        "reference_units": unit_lookup(reference_document),
+    structure_folder = folders["structure_evaluation"]
+    build_structure_evaluation_input(
+        normalized / "ocr_segmentation.json",
+        normalized / "gold_segmentation.json",
+        alignment / "unit_alignment.json",
+        alignment / "structure_report.json",
+        structure_folder / "evaluation_input.json",
+    )
+    evaluate_structure(structure_folder / "evaluation_input.json",
+                       structure_folder / "evaluation_report.json")
+
+    math_folder = folders["math_evaluation"]
+    evaluate_math(alignment / "unit_alignment.json",
+                  math_folder / "evaluation_report.json")
+
+    cjk_folder = folders["cjk_evaluation"]
+    build_cjk_evaluation_input(
+        normalized / "ocr_segmentation.json",
+        normalized / "gold_segmentation.json",
+        alignment / "unit_alignment.json",
+        cjk_folder / "evaluation_input.json",
+    )
+    evaluate_cjk(cjk_folder / "evaluation_input.json",
+                 cjk_folder / "evaluation_report.json")
+
+    summary_report = SummaryReport(
+        structure_folder / "evaluation_report.json",
+        math_folder / "evaluation_report.json",
+        cjk_folder / "evaluation_report.json",
+    ).write(folders["evaluation"] / "summary_report.json")
+
+    return {
+        "alignment": alignment / "unit_alignment.json",
+        "unit_report": alignment / "unit_report.json",
+        "structure_report": alignment / "structure_report.json",
+        "structure_evaluation": structure_folder / "evaluation_report.json",
+        "math_evaluation": math_folder / "evaluation_report.json",
+        "cjk_evaluation": cjk_folder / "evaluation_report.json",
+        "summary_report": summary_report,
+        "training_samples": training_samples,
     }
-    destination = Path(output_path)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return destination
 
 
- ##type:ocr diff gold
- #edit: raw diff normalized
- #type_edit_md
-
-##comparison of raw ocr markdown and gold markdown: run segmentation 
-#raw_ocr markdown here
-segment(ocr_path, "paper/output/ocr_raw_segmentation.json")
-extract_units("paper/output/ocr_raw_segmentation.json", "paper/output/ocr_raw_units.json")
-#converting gold to latex
-gold_raw_md = convert_to_markdown(gold_path, "paper/output/gold_raw.md")
-segment(gold_raw_md, "paper/output/gold_raw_segmentation.json")
-extract_units("paper/output/gold_raw_segmentation.json", "paper/output/gold_raw_units.json")
+def main() -> dict:
+    """Run the pipeline using the module defaults."""
+    return run_pipeline()
 
 
-# now evaluation : 
-
-# now we apply normalization
-gold_normalized_md = normalize_md("paper/output/gold_raw.md", "paper/output/gold_normalized.md")
-segment(gold_normalized_md, "paper/output/gold_normalized_segmentation.json")
-extract_units("paper/output/gold_normalized_segmentation.json", "paper/output/gold_normalized_units.json")
-ocr_normalized_md = normalize_md(ocr_path, "paper/output/ocr_normalized.md")
-segment(ocr_normalized_md, "paper/output/ocr_normalized_segmentation.json")
-extract_units("paper/output/ocr_normalized_segmentation.json", "paper/output/ocr_normalized_units.json")
-
-
-# now take both as inputs
-align_units("paper/output/ocr_normalized_units.json", "paper/output/gold_normalized_units.json", "paper/output/normalized_unit_alignment.json")
-
-
-# here starts the evaluation
-compare_units("paper/output/normalized_unit_alignment.json", "paper/output/normalized_unit_report.json")
-
-# comparison of normalized MDs, and impact of normalization in improvement
-compare_struct("paper/output/ocr_normalized_segmentation.json", "paper/output/gold_normalized_segmentation.json", "paper/output/normalized_unit_alignment.json", "paper/output/normalized_structure_report.json")
-
-build_structure_evaluation_input(
-    "paper/output/ocr_normalized_segmentation.json",
-    "paper/output/gold_normalized_segmentation.json",
-    "paper/output/normalized_unit_alignment.json",
-    "paper/output/normalized_structure_report.json",
-    "paper/output/evaluation_structure_input.json",
-)
-
-evaluate_structure(
-    "paper/output/evaluation_structure_input.json",
-    "paper/output/evaluation_structure_report.json",
-)
-
-evaluate_math(
-    "paper/output/normalized_unit_alignment.json",
-    "paper/output/evaluation_math_report.json",
-)
-
-build_cjk_evaluation_input(
-    "paper/output/ocr_normalized_segmentation.json",
-    "paper/output/gold_normalized_segmentation.json",
-    "paper/output/normalized_unit_alignment.json",
-    "paper/output/evaluation_cjk_input.json",
-)
-
-evaluate_cjk(
-    "paper/output/evaluation_cjk_input.json",
-    "paper/output/evaluation_cjk_report.json",
-)
+if __name__ == "__main__":
+    main()
 

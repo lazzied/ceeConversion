@@ -1,0 +1,124 @@
+{
+  "unit_level": {
+    "definition": "Structural units include questions, subquestions, display equations, figures, tables, and non-cell content blocks.",
+    "matched_pairs": 226,
+    "unmatched_or_excluded_rows": 71,
+    "excluded_low_similarity_pairs": 2,
+    "ocr_only_units": 7,
+    "reference_only_units": 64,
+    "unmatched_row_fraction": 0.237458,
+    "ocr_units": 235,
+    "reference_units": 292,
+    "true_positives": 226,
+    "false_positives": 9,
+    "false_negatives": 66,
+    "precision": 0.961702,
+    "recall": 0.773973,
+    "f1": 0.857685,
+    "ocr_coverage": 0.961702,
+    "reference_coverage": 0.773973,
+    "combined_coverage": 0.857685
+  },
+  "reading_order": {
+    "method": "share of reference blocks matched to OCR blocks in the same relative order; longest increasing subsequence within each question",
+    "matched_questions_with_blocks": 19,
+    "reference_blocks": 73,
+    "in_order_reference_blocks": 72,
+    "accuracy_proxy": 0.986301
+  },
+  "excluded_fraction": {
+    "excluded_side_units": 10,
+    "total_side_units": 186,
+    "fraction": 0.053763
+  },
+  "structural_metrics": {
+    "unit_level": {
+      "definition": "Structural units include questions, subquestions, display equations, figures, tables, and non-cell content blocks.",
+      "matched_pairs": 226,
+      "unmatched_or_excluded_rows": 71,
+      "excluded_low_similarity_pairs": 2,
+      "ocr_only_units": 7,
+      "reference_only_units": 64,
+      "unmatched_row_fraction": 0.237458,
+      "ocr_units": 235,
+      "reference_units": 292,
+      "true_positives": 226,
+      "false_positives": 9,
+      "false_negatives": 66,
+      "precision": 0.961702,
+      "recall": 0.773973,
+      "f1": 0.857685,
+      "ocr_coverage": 0.961702,
+      "reference_coverage": 0.773973,
+      "combined_coverage": 0.857685
+    },
+    "question_accuracy": {
+      "correctly_numbered_questions": 22,
+      "reference_questions": 23,
+      "accuracy": 0.956522
+    },
+    "reading_order_accuracy": 0.986301,
+    "reading_order_details": {
+      "method": "share of reference blocks matched to OCR blocks in the same relative order; longest increasing subsequence within each question",
+      "matched_questions_with_blocks": 19,
+      "reference_blocks": 73,
+      "in_order_reference_blocks": 72,
+      "accuracy_proxy": 0.986301
+    },
+    "missing_extra_unit_counts": {
+      "blocks": {
+        "missing": 65,
+        "extra": 7
+      },
+      "choice": {
+        "missing": 4,
+        "extra": 3
+      },
+      "equations": {
+        "missing": 0,
+        "extra": 0
+      },
+      "figure": {
+        "missing": 0,
+        "extra": 0
+      },
+      "inline_equation": {
+        "missing": 61,
+        "extra": 1
+      },
+      "table": {
+        "missing": 1,
+        "extra": 0
+      },
+      "text": {
+        "missing": 0,
+        "extra": 3
+      }
+    },
+    "structural_findings": {
+      "question_number_mismatch_count": 1,
+      "extra_block_count": 4,
+      "missing_block_count": 10,
+      "missing_table_count": 1,
+      "unexpected_figure_count": 0,
+      "missing_figure_count": 0,
+      "missing_equation_count": 0,
+      "extra_equation_count": 0,
+      "equation_merge_split_count": 0,
+      "equation_segmentation_candidate_counts": {}
+    },
+    "structural_error_rate": {
+      "structural_errors": 17,
+      "reference_structural_units": 292,
+      "rate": 0.058219,
+      "definition": "Structural report findings plus missing/extra inline or display equations, divided by aligned reference structural units (table cells excluded)."
+    },
+    "equation_presence": {
+      "matched_reference_ocr_equation_pairs": 0,
+      "ocr_equations": 0,
+      "reference_equations": 0,
+      "precision": null,
+      "recall": null
+    }
+  }
+}

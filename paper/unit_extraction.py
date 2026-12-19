@@ -336,7 +336,7 @@ def unit_lookup(document: Any) -> dict[str, dict[str, Any]]:
         for unit in (
             group["question"],
             *group["sub_questions"],
-            *group["display_equations"],
+            *group["equations"],
             *group["content_units"],
         )
     }

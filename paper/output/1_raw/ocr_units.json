@@ -1,0 +1,3048 @@
+{
+  "questions": [
+    {
+      "unit_id": "s1.q1",
+      "unit_type": "question",
+      "text": "若  $ z = \\sqrt{2}i $，则  $ z\\overline{z} = $ （ ）",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 1,
+      "ordinal": 1,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q2",
+      "unit_type": "question",
+      "text": "已知集合  $ A = \\{1, 2, 3, 4, 5, 9\\} $,  $ B = \\{x \\mid x + 1 \\in A\\} $, 则  $ A \\cap B = $ ()",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 2,
+      "ordinal": 2,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q3",
+      "unit_type": "question",
+      "text": "设向量  $ \\boldsymbol{a} = (x + 1, x) $,  $ \\boldsymbol{b} = (x, 2) $,  $ \\boldsymbol{c} = (1, 1) $，若 a - 2b 与 c 共线，则 x = （ ）",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 3,
+      "ordinal": 3,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q4",
+      "unit_type": "question",
+      "text": "某独唱比赛的决赛阶段共有甲、乙、丙、丁四人参加，每人出场一次，出场次序由随机抽签确定。则丙不是第一个出场，且甲或乙最后出场的概率是()",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 4,
+      "ordinal": 4,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q5",
+      "unit_type": "question",
+      "text": "记  $ S_{n} $ 为等差数列  $ \\{a_{n}\\} $ 的前 n 项和. 已知  $ S_{9}=1 $, 则  $ a_{3}+a_{7}= $ （）",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 5,
+      "ordinal": 5,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q6",
+      "unit_type": "question",
+      "text": "已知双曲线的两个焦点分别为  $ (0,4) $， $ (0,-4) $，点  $ (-6,4 $ 在该双曲线上，则该双曲线的离心率为（）",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 6,
+      "ordinal": 6,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q7",
+      "unit_type": "question",
+      "text": "设函数  $ f(x)=\\frac{e^{x}+2\\sin x}{1+x^{2}} $ ，则曲线  $ y=f(x) $ 在点  $ (0,1) $ 处的切线与两坐标轴所围成的三角形的面积为 ( )",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 7,
+      "ordinal": 7,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q8",
+      "unit_type": "question",
+      "text": "函数  $ y = -x^{2} + \\left(e^{x} - e^{-x}\\right)\\sin x $ 在区间  $ [-2.8, 2.8] $ 的图象大致为（）",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 3,
+      "ordinal": 8,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q9",
+      "unit_type": "question",
+      "text": "直线 2x - y - 2 = 0 与圆  $ x^{2} + y^{2} - 6x - 8y = 0 $ 交于 A, B 两点，则 |AB| = （）",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 9,
+      "ordinal": 9,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q10",
+      "unit_type": "question",
+      "text": "已知  $ \\frac{\\cos\\alpha}{\\cos\\alpha-\\sin\\alpha}=\\sqrt{3} $，则  $ \\tan\\left(\\alpha+\\frac{\\pi}{4}\\right)= $ （ ）",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 10,
+      "ordinal": 10,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q11",
+      "unit_type": "question",
+      "text": "设  $ \\alpha, \\beta $ 为两个平面, m, n 为两条直线, 且  $ \\alpha \\cap \\beta = m $. 下述四个命题:",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 11,
+      "ordinal": 11,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s1.q12",
+      "unit_type": "question",
+      "text": "记  $ \\triangle ABC $ 的内角 A, B, C 的对边分别为 a, b, c, 已知  $ B = 60^{\\circ} $,  $ b^{2} = \\frac{9}{4}ac $, 则  $ \\sin A + \\sin C = $ （）",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 12,
+      "ordinal": 12,
+      "section": "一、单选题"
+    },
+    {
+      "unit_id": "s2.q1",
+      "unit_type": "question",
+      "text": "函数  $ f(x) = \\sin x - \\sqrt{3} \\cos x $ 在区间  $ [0, \\pi] $ 的最大值为 ___.",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 13,
+      "ordinal": 13,
+      "section": "二、填空题"
+    },
+    {
+      "unit_id": "s2.q2",
+      "unit_type": "question",
+      "text": "已知圆台甲、乙的上底面半径均为  $ r_1 $，下底面半径均为  $ r_2 $，圆台甲、乙的母线长分别为  $ 2(r_2 - r_1) $， $ 3(r_2 - r_1) $，则圆台甲与乙的体积之比为___。",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 14,
+      "ordinal": 14,
+      "section": "二、填空题"
+    },
+    {
+      "unit_id": "s2.q3",
+      "unit_type": "question",
+      "text": "已知  $ a > 1 $ 且  $ \\frac{1}{\\log_8 a} - \\frac{1}{\\log_a 4} = -\\frac{5}{2} $，则  $ a = $___。",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 15,
+      "ordinal": 15,
+      "section": "二、填空题"
+    },
+    {
+      "unit_id": "s2.q4",
+      "unit_type": "question",
+      "text": "当 x > 0 时，曲线  $ y = x^{3} - 3x $ 与曲线  $ y = -(x - 1)^{2} + a $ 有两个交点，则 a 的取值范围是 ___.",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 16,
+      "ordinal": 16,
+      "section": "二、填空题"
+    },
+    {
+      "unit_id": "s3.q1",
+      "unit_type": "question",
+      "text": "记  $ S_{n} $ 为等比数列  $ \\{a_{n}\\} $ 的前 n 项和，已知  $ 2S_{n}=3a_{n+1}-3 $.",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 17,
+      "ordinal": 17,
+      "section": "三、解答题"
+    },
+    {
+      "unit_id": "s3.q2",
+      "unit_type": "question",
+      "text": "某工厂进行生产线智能化升级改造. 升级改造后, 从该工厂甲、乙两个车间的产品中随机抽取 150 件进行检验, 数据如下:",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 18,
+      "ordinal": 18,
+      "section": "三、解答题"
+    },
+    {
+      "unit_id": "s3.q3",
+      "unit_type": "question",
+      "text": "841 6.635 10.828",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 3,
+      "ordinal": 19,
+      "section": "三、解答题"
+    },
+    {
+      "unit_id": "s3.q4",
+      "unit_type": "question",
+      "text": "如图，在以 A, B, C, D, E, F 为顶点的五面体中，四边形 ABCD 与四边形 ADEF 均为等腰梯形，EF // AD, BC // AD, AD = 4, AB = BC = EF = 2, ED =  $ \\sqrt{10} $, FB = 2 $ \\sqrt{3} $, M 为 AD 的中点.",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 19,
+      "ordinal": 20,
+      "section": "三、解答题"
+    },
+    {
+      "unit_id": "s3.q5",
+      "unit_type": "question",
+      "text": "已知函数  $ f(x) = a(x - 1) - \\ln x + 1 $.",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 20,
+      "ordinal": 21,
+      "section": "三、解答题"
+    },
+    {
+      "unit_id": "s3.q6",
+      "unit_type": "question",
+      "text": "设椭圆 C:  $ \\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1 $ (a > b > 0) 的右焦点为 F, 点 M $ \\left(1,\\frac{3}{2}\\right) $ 在 C 上, 且 MF  $ \\perp $ x 轴.",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 21,
+      "ordinal": 22,
+      "section": "三、解答题"
+    },
+    {
+      "unit_id": "s3.q7",
+      "unit_type": "question",
+      "text": "在直角坐标系 xOy 中，以坐标原点为极点，x 轴正半轴为极轴建立极坐标系，曲线 C 的极坐标方程为  $ \\rho = \\rho \\cos \\theta + 1 $.",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 22,
+      "ordinal": 23,
+      "section": "三、解答题"
+    },
+    {
+      "unit_id": "s3.q8",
+      "unit_type": "question",
+      "text": "已知实数 a, b 满足  $ a + b \\geqslant 3 $.",
+      "parent_unit_id": null,
+      "location": null,
+      "number": 23,
+      "ordinal": 24,
+      "section": "三、解答题"
+    }
+  ],
+  "groups": {
+    "s1.q1": {
+      "question": {
+        "unit_id": "s1.q1",
+        "unit_type": "question",
+        "text": "若  $ z = \\sqrt{2}i $，则  $ z\\overline{z} = $ （ ）",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 1,
+        "ordinal": 1,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [
+        {
+          "unit_id": "s1.q1.eq3",
+          "unit_type": "display_equation",
+          "text": "-\\sqrt{2}",
+          "parent_unit_id": "s1.q1",
+          "location": "block[1]",
+          "expression": "-\\sqrt{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 13
+        },
+        {
+          "unit_id": "s1.q1.eq4",
+          "unit_type": "display_equation",
+          "text": "\\sqrt{2}",
+          "parent_unit_id": "s1.q1",
+          "location": "block[2]",
+          "expression": "\\sqrt{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 12
+        }
+      ],
+      "equations": [
+        {
+          "unit_id": "s1.q1.eq1",
+          "unit_type": "inline_equation",
+          "text": "z = \\sqrt{2}i",
+          "parent_unit_id": "s1.q1",
+          "location": "stem",
+          "expression": "z = \\sqrt{2}i",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 3,
+          "char_end": 20
+        },
+        {
+          "unit_id": "s1.q1.eq2",
+          "unit_type": "inline_equation",
+          "text": "z\\overline{z} =",
+          "parent_unit_id": "s1.q1",
+          "location": "stem",
+          "expression": "z\\overline{z} =",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 24,
+          "char_end": 43
+        },
+        {
+          "unit_id": "s1.q1.eq3",
+          "unit_type": "display_equation",
+          "text": "-\\sqrt{2}",
+          "parent_unit_id": "s1.q1",
+          "location": "block[1]",
+          "expression": "-\\sqrt{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 13
+        },
+        {
+          "unit_id": "s1.q1.eq4",
+          "unit_type": "display_equation",
+          "text": "\\sqrt{2}",
+          "parent_unit_id": "s1.q1",
+          "location": "block[2]",
+          "expression": "\\sqrt{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 12
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q1.block1",
+          "unit_type": "choice",
+          "text": "-2",
+          "parent_unit_id": "s1.q1",
+          "location": "block[0]",
+          "label": "A"
+        },
+        {
+          "unit_id": "s1.q1.block2",
+          "unit_type": "choice",
+          "text": "$ -\\sqrt{2} $",
+          "parent_unit_id": "s1.q1",
+          "location": "block[1]",
+          "label": "B"
+        },
+        {
+          "unit_id": "s1.q1.block3",
+          "unit_type": "choice",
+          "text": "$ \\sqrt{2} $",
+          "parent_unit_id": "s1.q1",
+          "location": "block[2]",
+          "label": "C"
+        },
+        {
+          "unit_id": "s1.q1.block4",
+          "unit_type": "choice",
+          "text": "2",
+          "parent_unit_id": "s1.q1",
+          "location": "block[3]",
+          "label": "D"
+        }
+      ],
+      "source_question": {
+        "number": 1,
+        "stem": "若  $ z = \\sqrt{2}i $，则  $ z\\overline{z} = $ （ ）",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "-2",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "choice",
+            "text": "$ -\\sqrt{2} $",
+            "label": "B",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "choice",
+            "text": "$ \\sqrt{2} $",
+            "label": "C",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "choice",
+            "text": "2",
+            "label": "D",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 1,
+        "_unit_id": "s1.q1"
+      }
+    },
+    "s1.q2": {
+      "question": {
+        "unit_id": "s1.q2",
+        "unit_type": "question",
+        "text": "已知集合  $ A = \\{1, 2, 3, 4, 5, 9\\} $,  $ B = \\{x \\mid x + 1 \\in A\\} $, 则  $ A \\cap B = $ ()",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 2,
+        "ordinal": 2,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s1.q2.eq1",
+          "unit_type": "inline_equation",
+          "text": "A = \\{1, 2, 3, 4, 5, 9\\}",
+          "parent_unit_id": "s1.q2",
+          "location": "stem",
+          "expression": "A = \\{1, 2, 3, 4, 5, 9\\}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 6,
+          "char_end": 34
+        },
+        {
+          "unit_id": "s1.q2.eq2",
+          "unit_type": "inline_equation",
+          "text": "B = \\{x \\mid x + 1 \\in A\\}",
+          "parent_unit_id": "s1.q2",
+          "location": "stem",
+          "expression": "B = \\{x \\mid x + 1 \\in A\\}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 37,
+          "char_end": 67
+        },
+        {
+          "unit_id": "s1.q2.eq3",
+          "unit_type": "inline_equation",
+          "text": "A \\cap B =",
+          "parent_unit_id": "s1.q2",
+          "location": "stem",
+          "expression": "A \\cap B =",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 72,
+          "char_end": 86
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q2.block1",
+          "unit_type": "choice",
+          "text": "{1, 2, 3} (B) {3, 4, 9} (C) {1, 2, 3, 4} (D) {2, 3, 4, 5}",
+          "parent_unit_id": "s1.q2",
+          "location": "block[0]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 2,
+        "stem": "已知集合  $ A = \\{1, 2, 3, 4, 5, 9\\} $,  $ B = \\{x \\mid x + 1 \\in A\\} $, 则  $ A \\cap B = $ ()",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "{1, 2, 3} (B) {3, 4, 9} (C) {1, 2, 3, 4} (D) {2, 3, 4, 5}",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 2,
+        "_unit_id": "s1.q2"
+      }
+    },
+    "s1.q3": {
+      "question": {
+        "unit_id": "s1.q3",
+        "unit_type": "question",
+        "text": "设向量  $ \\boldsymbol{a} = (x + 1, x) $,  $ \\boldsymbol{b} = (x, 2) $,  $ \\boldsymbol{c} = (1, 1) $，若 a - 2b 与 c 共线，则 x = （ ）",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 3,
+        "ordinal": 3,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [
+        {
+          "unit_id": "s1.q3.eq4",
+          "unit_type": "display_equation",
+          "text": "\\frac{5}{2} $ (B)  $ \\frac{1}{2} $ (C)  $ -\\frac{1}{2} $ (D)  $ -\\frac{5}{2}",
+          "parent_unit_id": "s1.q3",
+          "location": "block[0]",
+          "expression": "\\frac{5}{2} $ (B)  $ \\frac{1}{2} $ (C)  $ -\\frac{1}{2} $ (D)  $ -\\frac{5}{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 80
+        }
+      ],
+      "equations": [
+        {
+          "unit_id": "s1.q3.eq1",
+          "unit_type": "inline_equation",
+          "text": "\\boldsymbol{a} = (x + 1, x)",
+          "parent_unit_id": "s1.q3",
+          "location": "stem",
+          "expression": "\\boldsymbol{a} = (x + 1, x)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 5,
+          "char_end": 36
+        },
+        {
+          "unit_id": "s1.q3.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\boldsymbol{b} = (x, 2)",
+          "parent_unit_id": "s1.q3",
+          "location": "stem",
+          "expression": "\\boldsymbol{b} = (x, 2)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 39,
+          "char_end": 66
+        },
+        {
+          "unit_id": "s1.q3.eq3",
+          "unit_type": "inline_equation",
+          "text": "\\boldsymbol{c} = (1, 1)",
+          "parent_unit_id": "s1.q3",
+          "location": "stem",
+          "expression": "\\boldsymbol{c} = (1, 1)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 69,
+          "char_end": 96
+        },
+        {
+          "unit_id": "s1.q3.eq4",
+          "unit_type": "display_equation",
+          "text": "\\frac{5}{2} $ (B)  $ \\frac{1}{2} $ (C)  $ -\\frac{1}{2} $ (D)  $ -\\frac{5}{2}",
+          "parent_unit_id": "s1.q3",
+          "location": "block[0]",
+          "expression": "\\frac{5}{2} $ (B)  $ \\frac{1}{2} $ (C)  $ -\\frac{1}{2} $ (D)  $ -\\frac{5}{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 80
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q3.block1",
+          "unit_type": "choice",
+          "text": "$ \\frac{5}{2} $ (B)  $ \\frac{1}{2} $ (C)  $ -\\frac{1}{2} $ (D)  $ -\\frac{5}{2} $",
+          "parent_unit_id": "s1.q3",
+          "location": "block[0]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 3,
+        "stem": "设向量  $ \\boldsymbol{a} = (x + 1, x) $,  $ \\boldsymbol{b} = (x, 2) $,  $ \\boldsymbol{c} = (1, 1) $，若 a - 2b 与 c 共线，则 x = （ ）",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "$ \\frac{5}{2} $ (B)  $ \\frac{1}{2} $ (C)  $ -\\frac{1}{2} $ (D)  $ -\\frac{5}{2} $",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 3,
+        "_unit_id": "s1.q3"
+      }
+    },
+    "s1.q4": {
+      "question": {
+        "unit_id": "s1.q4",
+        "unit_type": "question",
+        "text": "某独唱比赛的决赛阶段共有甲、乙、丙、丁四人参加，每人出场一次，出场次序由随机抽签确定。则丙不是第一个出场，且甲或乙最后出场的概率是()",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 4,
+        "ordinal": 4,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [
+        {
+          "unit_id": "s1.q4.eq1",
+          "unit_type": "display_equation",
+          "text": "\\frac{1}{6} $ (B)  $ \\frac{1}{4} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{1}{2}",
+          "parent_unit_id": "s1.q4",
+          "location": "block[0]",
+          "expression": "\\frac{1}{6} $ (B)  $ \\frac{1}{4} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{1}{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 78
+        }
+      ],
+      "equations": [
+        {
+          "unit_id": "s1.q4.eq1",
+          "unit_type": "display_equation",
+          "text": "\\frac{1}{6} $ (B)  $ \\frac{1}{4} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{1}{2}",
+          "parent_unit_id": "s1.q4",
+          "location": "block[0]",
+          "expression": "\\frac{1}{6} $ (B)  $ \\frac{1}{4} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{1}{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 78
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q4.block1",
+          "unit_type": "choice",
+          "text": "$ \\frac{1}{6} $ (B)  $ \\frac{1}{4} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{1}{2} $",
+          "parent_unit_id": "s1.q4",
+          "location": "block[0]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 4,
+        "stem": "某独唱比赛的决赛阶段共有甲、乙、丙、丁四人参加，每人出场一次，出场次序由随机抽签确定。则丙不是第一个出场，且甲或乙最后出场的概率是()",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "$ \\frac{1}{6} $ (B)  $ \\frac{1}{4} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{1}{2} $",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 4,
+        "_unit_id": "s1.q4"
+      }
+    },
+    "s1.q5": {
+      "question": {
+        "unit_id": "s1.q5",
+        "unit_type": "question",
+        "text": "记  $ S_{n} $ 为等差数列  $ \\{a_{n}\\} $ 的前 n 项和. 已知  $ S_{9}=1 $, 则  $ a_{3}+a_{7}= $ （）",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 5,
+        "ordinal": 5,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [
+        {
+          "unit_id": "s1.q5.eq5",
+          "unit_type": "display_equation",
+          "text": "\\frac{1}{9} $ (B)  $ \\frac{2}{9} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{2}{3}",
+          "parent_unit_id": "s1.q5",
+          "location": "block[0]",
+          "expression": "\\frac{1}{9} $ (B)  $ \\frac{2}{9} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{2}{3}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 78
+        }
+      ],
+      "equations": [
+        {
+          "unit_id": "s1.q5.eq1",
+          "unit_type": "inline_equation",
+          "text": "S_{n}",
+          "parent_unit_id": "s1.q5",
+          "location": "stem",
+          "expression": "S_{n}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 3,
+          "char_end": 12
+        },
+        {
+          "unit_id": "s1.q5.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\{a_{n}\\}",
+          "parent_unit_id": "s1.q5",
+          "location": "stem",
+          "expression": "\\{a_{n}\\}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 20,
+          "char_end": 33
+        },
+        {
+          "unit_id": "s1.q5.eq3",
+          "unit_type": "inline_equation",
+          "text": "S_{9}=1",
+          "parent_unit_id": "s1.q5",
+          "location": "stem",
+          "expression": "S_{9}=1",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 47,
+          "char_end": 58
+        },
+        {
+          "unit_id": "s1.q5.eq4",
+          "unit_type": "inline_equation",
+          "text": "a_{3}+a_{7}=",
+          "parent_unit_id": "s1.q5",
+          "location": "stem",
+          "expression": "a_{3}+a_{7}=",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 63,
+          "char_end": 79
+        },
+        {
+          "unit_id": "s1.q5.eq5",
+          "unit_type": "display_equation",
+          "text": "\\frac{1}{9} $ (B)  $ \\frac{2}{9} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{2}{3}",
+          "parent_unit_id": "s1.q5",
+          "location": "block[0]",
+          "expression": "\\frac{1}{9} $ (B)  $ \\frac{2}{9} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{2}{3}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 78
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q5.block1",
+          "unit_type": "choice",
+          "text": "$ \\frac{1}{9} $ (B)  $ \\frac{2}{9} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{2}{3} $",
+          "parent_unit_id": "s1.q5",
+          "location": "block[0]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 5,
+        "stem": "记  $ S_{n} $ 为等差数列  $ \\{a_{n}\\} $ 的前 n 项和. 已知  $ S_{9}=1 $, 则  $ a_{3}+a_{7}= $ （）",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "$ \\frac{1}{9} $ (B)  $ \\frac{2}{9} $ (C)  $ \\frac{1}{3} $ (D)  $ \\frac{2}{3} $",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 5,
+        "_unit_id": "s1.q5"
+      }
+    },
+    "s1.q6": {
+      "question": {
+        "unit_id": "s1.q6",
+        "unit_type": "question",
+        "text": "已知双曲线的两个焦点分别为  $ (0,4) $， $ (0,-4) $，点  $ (-6,4 $ 在该双曲线上，则该双曲线的离心率为（）",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 6,
+        "ordinal": 6,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s1.q6.eq1",
+          "unit_type": "inline_equation",
+          "text": "(0,4)",
+          "parent_unit_id": "s1.q6",
+          "location": "stem",
+          "expression": "(0,4)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 15,
+          "char_end": 24
+        },
+        {
+          "unit_id": "s1.q6.eq2",
+          "unit_type": "inline_equation",
+          "text": "(0,-4)",
+          "parent_unit_id": "s1.q6",
+          "location": "stem",
+          "expression": "(0,-4)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 26,
+          "char_end": 36
+        },
+        {
+          "unit_id": "s1.q6.eq3",
+          "unit_type": "inline_equation",
+          "text": "(-6,4",
+          "parent_unit_id": "s1.q6",
+          "location": "stem",
+          "expression": "(-6,4",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 40,
+          "char_end": 49
+        },
+        {
+          "unit_id": "s1.q6.eq4",
+          "unit_type": "inline_equation",
+          "text": "\\sqrt{2}",
+          "parent_unit_id": "s1.q6",
+          "location": "block[0]",
+          "expression": "\\sqrt{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 16,
+          "char_end": 28
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q6.block1",
+          "unit_type": "choice",
+          "text": "4 (B)3 (C)2 (D) $ \\sqrt{2} $",
+          "parent_unit_id": "s1.q6",
+          "location": "block[0]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 6,
+        "stem": "已知双曲线的两个焦点分别为  $ (0,4) $， $ (0,-4) $，点  $ (-6,4 $ 在该双曲线上，则该双曲线的离心率为（）",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "4 (B)3 (C)2 (D) $ \\sqrt{2} $",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 6,
+        "_unit_id": "s1.q6"
+      }
+    },
+    "s1.q7": {
+      "question": {
+        "unit_id": "s1.q7",
+        "unit_type": "question",
+        "text": "设函数  $ f(x)=\\frac{e^{x}+2\\sin x}{1+x^{2}} $ ，则曲线  $ y=f(x) $ 在点  $ (0,1) $ 处的切线与两坐标轴所围成的三角形的面积为 ( )",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 7,
+        "ordinal": 7,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [
+        {
+          "unit_id": "s1.q7.eq4",
+          "unit_type": "display_equation",
+          "text": "\\frac{1}{6} $ (B)  $ \\frac{1}{3} $ (C)  $ \\frac{1}{2} $ (D)  $ \\frac{2}{3}",
+          "parent_unit_id": "s1.q7",
+          "location": "block[0]",
+          "expression": "\\frac{1}{6} $ (B)  $ \\frac{1}{3} $ (C)  $ \\frac{1}{2} $ (D)  $ \\frac{2}{3}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 78
+        }
+      ],
+      "equations": [
+        {
+          "unit_id": "s1.q7.eq1",
+          "unit_type": "inline_equation",
+          "text": "f(x)=\\frac{e^{x}+2\\sin x}{1+x^{2}}",
+          "parent_unit_id": "s1.q7",
+          "location": "stem",
+          "expression": "f(x)=\\frac{e^{x}+2\\sin x}{1+x^{2}}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 5,
+          "char_end": 43
+        },
+        {
+          "unit_id": "s1.q7.eq2",
+          "unit_type": "inline_equation",
+          "text": "y=f(x)",
+          "parent_unit_id": "s1.q7",
+          "location": "stem",
+          "expression": "y=f(x)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 50,
+          "char_end": 60
+        },
+        {
+          "unit_id": "s1.q7.eq3",
+          "unit_type": "inline_equation",
+          "text": "(0,1)",
+          "parent_unit_id": "s1.q7",
+          "location": "stem",
+          "expression": "(0,1)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 65,
+          "char_end": 74
+        },
+        {
+          "unit_id": "s1.q7.eq4",
+          "unit_type": "display_equation",
+          "text": "\\frac{1}{6} $ (B)  $ \\frac{1}{3} $ (C)  $ \\frac{1}{2} $ (D)  $ \\frac{2}{3}",
+          "parent_unit_id": "s1.q7",
+          "location": "block[0]",
+          "expression": "\\frac{1}{6} $ (B)  $ \\frac{1}{3} $ (C)  $ \\frac{1}{2} $ (D)  $ \\frac{2}{3}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 78
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q7.block1",
+          "unit_type": "choice",
+          "text": "$ \\frac{1}{6} $ (B)  $ \\frac{1}{3} $ (C)  $ \\frac{1}{2} $ (D)  $ \\frac{2}{3} $",
+          "parent_unit_id": "s1.q7",
+          "location": "block[0]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 7,
+        "stem": "设函数  $ f(x)=\\frac{e^{x}+2\\sin x}{1+x^{2}} $ ，则曲线  $ y=f(x) $ 在点  $ (0,1) $ 处的切线与两坐标轴所围成的三角形的面积为 ( )",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "$ \\frac{1}{6} $ (B)  $ \\frac{1}{3} $ (C)  $ \\frac{1}{2} $ (D)  $ \\frac{2}{3} $",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 7,
+        "_unit_id": "s1.q7"
+      }
+    },
+    "s1.q8": {
+      "question": {
+        "unit_id": "s1.q8",
+        "unit_type": "question",
+        "text": "函数  $ y = -x^{2} + \\left(e^{x} - e^{-x}\\right)\\sin x $ 在区间  $ [-2.8, 2.8] $ 的图象大致为（）",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 3,
+        "ordinal": 8,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s1.q8.eq1",
+          "unit_type": "inline_equation",
+          "text": "y = -x^{2} + \\left(e^{x} - e^{-x}\\right)\\sin x",
+          "parent_unit_id": "s1.q8",
+          "location": "stem",
+          "expression": "y = -x^{2} + \\left(e^{x} - e^{-x}\\right)\\sin x",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 4,
+          "char_end": 54
+        },
+        {
+          "unit_id": "s1.q8.eq2",
+          "unit_type": "inline_equation",
+          "text": "[-2.8, 2.8]",
+          "parent_unit_id": "s1.q8",
+          "location": "stem",
+          "expression": "[-2.8, 2.8]",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 60,
+          "char_end": 75
+        },
+        {
+          "unit_id": "s1.q8.eq3",
+          "unit_type": "inline_equation",
+          "text": "y_{\\downarrow}",
+          "parent_unit_id": "s1.q8",
+          "location": "block[4]",
+          "expression": "y_{\\downarrow}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 34,
+          "char_end": 52
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q8.block1",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_177_1121_441_1323.jpg\" alt=\"Image\" width=\"11%\" /></div>",
+          "parent_unit_id": "s1.q8",
+          "location": "block[0]"
+        },
+        {
+          "unit_id": "s1.q8.block2",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_512_1126_779_1332.jpg\" alt=\"Image\" width=\"11%\" /></div>",
+          "parent_unit_id": "s1.q8",
+          "location": "block[1]"
+        },
+        {
+          "unit_id": "s1.q8.block3",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\">(A)</div>",
+          "parent_unit_id": "s1.q8",
+          "location": "block[2]"
+        },
+        {
+          "unit_id": "s1.q8.block4",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\">(B)</div>",
+          "parent_unit_id": "s1.q8",
+          "location": "block[3]"
+        },
+        {
+          "unit_id": "s1.q8.block5",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\"> $ y_{\\downarrow} $</div>",
+          "parent_unit_id": "s1.q8",
+          "location": "block[4]"
+        },
+        {
+          "unit_id": "s1.q8.block6",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_177_1370_440_1556.jpg\" alt=\"Image\" width=\"11%\" /></div>",
+          "parent_unit_id": "s1.q8",
+          "location": "block[5]"
+        },
+        {
+          "unit_id": "s1.q8.block7",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\">(C)</div>",
+          "parent_unit_id": "s1.q8",
+          "location": "block[6]"
+        },
+        {
+          "unit_id": "s1.q8.block8",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_516_1353_785_1566.jpg\" alt=\"Image\" width=\"11%\" /></div>",
+          "parent_unit_id": "s1.q8",
+          "location": "block[7]"
+        }
+      ],
+      "source_question": {
+        "number": 3,
+        "stem": "函数  $ y = -x^{2} + \\left(e^{x} - e^{-x}\\right)\\sin x $ 在区间  $ [-2.8, 2.8] $ 的图象大致为（）",
+        "blocks": [
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_177_1121_441_1323.jpg\" alt=\"Image\" width=\"11%\" /></div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_512_1126_779_1332.jpg\" alt=\"Image\" width=\"11%\" /></div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\">(A)</div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\">(B)</div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\"> $ y_{\\downarrow} $</div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_177_1370_440_1556.jpg\" alt=\"Image\" width=\"11%\" /></div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\">(C)</div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_516_1353_785_1566.jpg\" alt=\"Image\" width=\"11%\" /></div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 8,
+        "_unit_id": "s1.q8"
+      }
+    },
+    "s1.q9": {
+      "question": {
+        "unit_id": "s1.q9",
+        "unit_type": "question",
+        "text": "直线 2x - y - 2 = 0 与圆  $ x^{2} + y^{2} - 6x - 8y = 0 $ 交于 A, B 两点，则 |AB| = （）",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 9,
+        "ordinal": 9,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s1.q9.eq1",
+          "unit_type": "inline_equation",
+          "text": "x^{2} + y^{2} - 6x - 8y = 0",
+          "parent_unit_id": "s1.q9",
+          "location": "stem",
+          "expression": "x^{2} + y^{2} - 6x - 8y = 0",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 22,
+          "char_end": 53
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q9.block1",
+          "unit_type": "choice",
+          "text": "4",
+          "parent_unit_id": "s1.q9",
+          "location": "block[0]",
+          "label": "A"
+        },
+        {
+          "unit_id": "s1.q9.block2",
+          "unit_type": "choice",
+          "text": "5",
+          "parent_unit_id": "s1.q9",
+          "location": "block[1]",
+          "label": "B"
+        },
+        {
+          "unit_id": "s1.q9.block3",
+          "unit_type": "choice",
+          "text": "8",
+          "parent_unit_id": "s1.q9",
+          "location": "block[2]",
+          "label": "C"
+        },
+        {
+          "unit_id": "s1.q9.block4",
+          "unit_type": "choice",
+          "text": "10",
+          "parent_unit_id": "s1.q9",
+          "location": "block[3]",
+          "label": "D"
+        }
+      ],
+      "source_question": {
+        "number": 9,
+        "stem": "直线 2x - y - 2 = 0 与圆  $ x^{2} + y^{2} - 6x - 8y = 0 $ 交于 A, B 两点，则 |AB| = （）",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "4",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "choice",
+            "text": "5",
+            "label": "B",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "choice",
+            "text": "8",
+            "label": "C",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "choice",
+            "text": "10",
+            "label": "D",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 9,
+        "_unit_id": "s1.q9"
+      }
+    },
+    "s1.q10": {
+      "question": {
+        "unit_id": "s1.q10",
+        "unit_type": "question",
+        "text": "已知  $ \\frac{\\cos\\alpha}{\\cos\\alpha-\\sin\\alpha}=\\sqrt{3} $，则  $ \\tan\\left(\\alpha+\\frac{\\pi}{4}\\right)= $ （ ）",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 10,
+        "ordinal": 10,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [
+        {
+          "unit_id": "s1.q10.eq3",
+          "unit_type": "display_equation",
+          "text": "2\\sqrt{3}+1 $ (B)  $ 2\\sqrt{3}-1 $ (C)  $ \\frac{\\sqrt{3}}{2} $ (D)  $ 1-\\sqrt{3}",
+          "parent_unit_id": "s1.q10",
+          "location": "block[0]",
+          "expression": "2\\sqrt{3}+1 $ (B)  $ 2\\sqrt{3}-1 $ (C)  $ \\frac{\\sqrt{3}}{2} $ (D)  $ 1-\\sqrt{3}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 84
+        }
+      ],
+      "equations": [
+        {
+          "unit_id": "s1.q10.eq1",
+          "unit_type": "inline_equation",
+          "text": "\\frac{\\cos\\alpha}{\\cos\\alpha-\\sin\\alpha}=\\sqrt{3}",
+          "parent_unit_id": "s1.q10",
+          "location": "stem",
+          "expression": "\\frac{\\cos\\alpha}{\\cos\\alpha-\\sin\\alpha}=\\sqrt{3}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 4,
+          "char_end": 57
+        },
+        {
+          "unit_id": "s1.q10.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\tan\\left(\\alpha+\\frac{\\pi}{4}\\right)=",
+          "parent_unit_id": "s1.q10",
+          "location": "stem",
+          "expression": "\\tan\\left(\\alpha+\\frac{\\pi}{4}\\right)=",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 61,
+          "char_end": 103
+        },
+        {
+          "unit_id": "s1.q10.eq3",
+          "unit_type": "display_equation",
+          "text": "2\\sqrt{3}+1 $ (B)  $ 2\\sqrt{3}-1 $ (C)  $ \\frac{\\sqrt{3}}{2} $ (D)  $ 1-\\sqrt{3}",
+          "parent_unit_id": "s1.q10",
+          "location": "block[0]",
+          "expression": "2\\sqrt{3}+1 $ (B)  $ 2\\sqrt{3}-1 $ (C)  $ \\frac{\\sqrt{3}}{2} $ (D)  $ 1-\\sqrt{3}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 84
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q10.block1",
+          "unit_type": "choice",
+          "text": "$ 2\\sqrt{3}+1 $ (B)  $ 2\\sqrt{3}-1 $ (C)  $ \\frac{\\sqrt{3}}{2} $ (D)  $ 1-\\sqrt{3} $",
+          "parent_unit_id": "s1.q10",
+          "location": "block[0]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 10,
+        "stem": "已知  $ \\frac{\\cos\\alpha}{\\cos\\alpha-\\sin\\alpha}=\\sqrt{3} $，则  $ \\tan\\left(\\alpha+\\frac{\\pi}{4}\\right)= $ （ ）",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "$ 2\\sqrt{3}+1 $ (B)  $ 2\\sqrt{3}-1 $ (C)  $ \\frac{\\sqrt{3}}{2} $ (D)  $ 1-\\sqrt{3} $",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 10,
+        "_unit_id": "s1.q10"
+      }
+    },
+    "s1.q11": {
+      "question": {
+        "unit_id": "s1.q11",
+        "unit_type": "question",
+        "text": "设  $ \\alpha, \\beta $ 为两个平面, m, n 为两条直线, 且  $ \\alpha \\cap \\beta = m $. 下述四个命题:",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 11,
+        "ordinal": 11,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s1.q11.eq1",
+          "unit_type": "inline_equation",
+          "text": "\\alpha, \\beta",
+          "parent_unit_id": "s1.q11",
+          "location": "stem",
+          "expression": "\\alpha, \\beta",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 3,
+          "char_end": 20
+        },
+        {
+          "unit_id": "s1.q11.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\alpha \\cap \\beta = m",
+          "parent_unit_id": "s1.q11",
+          "location": "stem",
+          "expression": "\\alpha \\cap \\beta = m",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 43,
+          "char_end": 68
+        },
+        {
+          "unit_id": "s1.q11.eq3",
+          "unit_type": "inline_equation",
+          "text": "m \\parallel n",
+          "parent_unit_id": "s1.q11",
+          "location": "block[0]",
+          "expression": "m \\parallel n",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 3,
+          "char_end": 20
+        },
+        {
+          "unit_id": "s1.q11.eq4",
+          "unit_type": "inline_equation",
+          "text": "n \\parallel \\alpha",
+          "parent_unit_id": "s1.q11",
+          "location": "block[0]",
+          "expression": "n \\parallel \\alpha",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 25,
+          "char_end": 47
+        },
+        {
+          "unit_id": "s1.q11.eq5",
+          "unit_type": "inline_equation",
+          "text": "n \\parallel \\beta",
+          "parent_unit_id": "s1.q11",
+          "location": "block[0]",
+          "expression": "n \\parallel \\beta",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 51,
+          "char_end": 72
+        },
+        {
+          "unit_id": "s1.q11.eq6",
+          "unit_type": "inline_equation",
+          "text": "m \\perp n",
+          "parent_unit_id": "s1.q11",
+          "location": "block[1]",
+          "expression": "m \\perp n",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 3,
+          "char_end": 16
+        },
+        {
+          "unit_id": "s1.q11.eq7",
+          "unit_type": "inline_equation",
+          "text": "n \\perp \\alpha",
+          "parent_unit_id": "s1.q11",
+          "location": "block[1]",
+          "expression": "n \\perp \\alpha",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 21,
+          "char_end": 39
+        },
+        {
+          "unit_id": "s1.q11.eq8",
+          "unit_type": "inline_equation",
+          "text": "n \\perp \\beta",
+          "parent_unit_id": "s1.q11",
+          "location": "block[1]",
+          "expression": "n \\perp \\beta",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 43,
+          "char_end": 60
+        },
+        {
+          "unit_id": "s1.q11.eq9",
+          "unit_type": "inline_equation",
+          "text": "n \\parallel \\alpha",
+          "parent_unit_id": "s1.q11",
+          "location": "block[2]",
+          "expression": "n \\parallel \\alpha",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 3,
+          "char_end": 25
+        },
+        {
+          "unit_id": "s1.q11.eq10",
+          "unit_type": "inline_equation",
+          "text": "n \\parallel \\beta",
+          "parent_unit_id": "s1.q11",
+          "location": "block[2]",
+          "expression": "n \\parallel \\beta",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 29,
+          "char_end": 50
+        },
+        {
+          "unit_id": "s1.q11.eq11",
+          "unit_type": "inline_equation",
+          "text": "m \\parallel n",
+          "parent_unit_id": "s1.q11",
+          "location": "block[2]",
+          "expression": "m \\parallel n",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 55,
+          "char_end": 72
+        },
+        {
+          "unit_id": "s1.q11.eq12",
+          "unit_type": "inline_equation",
+          "text": "\\alpha, \\beta",
+          "parent_unit_id": "s1.q11",
+          "location": "block[3]",
+          "expression": "\\alpha, \\beta",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 7,
+          "char_end": 24
+        },
+        {
+          "unit_id": "s1.q11.eq13",
+          "unit_type": "inline_equation",
+          "text": "m \\perp n",
+          "parent_unit_id": "s1.q11",
+          "location": "block[3]",
+          "expression": "m \\perp n",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 36,
+          "char_end": 49
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q11.block1",
+          "unit_type": "statement",
+          "text": "① 若  $ m \\parallel n $, 则  $ n \\parallel \\alpha $ 或  $ n \\parallel \\beta $;",
+          "parent_unit_id": "s1.q11",
+          "location": "block[0]",
+          "label": "①"
+        },
+        {
+          "unit_id": "s1.q11.block2",
+          "unit_type": "statement",
+          "text": "② 若  $ m \\perp n $, 则  $ n \\perp \\alpha $ 或  $ n \\perp \\beta $;",
+          "parent_unit_id": "s1.q11",
+          "location": "block[1]",
+          "label": "②"
+        },
+        {
+          "unit_id": "s1.q11.block3",
+          "unit_type": "statement",
+          "text": "③ 若  $ n \\parallel \\alpha $ 且  $ n \\parallel \\beta $, 则  $ m \\parallel n $;",
+          "parent_unit_id": "s1.q11",
+          "location": "block[2]",
+          "label": "③"
+        },
+        {
+          "unit_id": "s1.q11.block4",
+          "unit_type": "statement",
+          "text": "④ 若 n 与  $ \\alpha, \\beta $ 所成的角相等, 则  $ m \\perp n $.",
+          "parent_unit_id": "s1.q11",
+          "location": "block[3]",
+          "label": "④"
+        },
+        {
+          "unit_id": "s1.q11.block5",
+          "unit_type": "text",
+          "text": "其中所有真命题的编号是（）",
+          "parent_unit_id": "s1.q11",
+          "location": "block[4]"
+        },
+        {
+          "unit_id": "s1.q11.block6",
+          "unit_type": "choice",
+          "text": "①③ (B)②④ (C)①②③ (D)①③④",
+          "parent_unit_id": "s1.q11",
+          "location": "block[5]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 11,
+        "stem": "设  $ \\alpha, \\beta $ 为两个平面, m, n 为两条直线, 且  $ \\alpha \\cap \\beta = m $. 下述四个命题:",
+        "blocks": [
+          {
+            "kind": "statement",
+            "text": "若  $ m \\parallel n $, 则  $ n \\parallel \\alpha $ 或  $ n \\parallel \\beta $;",
+            "label": "①",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "statement",
+            "text": "若  $ m \\perp n $, 则  $ n \\perp \\alpha $ 或  $ n \\perp \\beta $;",
+            "label": "②",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "statement",
+            "text": "若  $ n \\parallel \\alpha $ 且  $ n \\parallel \\beta $, 则  $ m \\parallel n $;",
+            "label": "③",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "statement",
+            "text": "若 n 与  $ \\alpha, \\beta $ 所成的角相等, 则  $ m \\perp n $.",
+            "label": "④",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "text",
+            "text": "其中所有真命题的编号是（）",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "choice",
+            "text": "①③ (B)②④ (C)①②③ (D)①③④",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 11,
+        "_unit_id": "s1.q11"
+      }
+    },
+    "s1.q12": {
+      "question": {
+        "unit_id": "s1.q12",
+        "unit_type": "question",
+        "text": "记  $ \\triangle ABC $ 的内角 A, B, C 的对边分别为 a, b, c, 已知  $ B = 60^{\\circ} $,  $ b^{2} = \\frac{9}{4}ac $, 则  $ \\sin A + \\sin C = $ （）",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 12,
+        "ordinal": 12,
+        "section": "一、单选题"
+      },
+      "sub_questions": [],
+      "display_equations": [
+        {
+          "unit_id": "s1.q12.eq5",
+          "unit_type": "display_equation",
+          "text": "\\frac{3}{2} $ (B)  $ \\sqrt{2} $ (C)  $ \\frac{\\sqrt{7}}{2} $ (D)  $ \\frac{\\sqrt{3}}{2}",
+          "parent_unit_id": "s1.q12",
+          "location": "block[0]",
+          "expression": "\\frac{3}{2} $ (B)  $ \\sqrt{2} $ (C)  $ \\frac{\\sqrt{7}}{2} $ (D)  $ \\frac{\\sqrt{3}}{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 89
+        }
+      ],
+      "equations": [
+        {
+          "unit_id": "s1.q12.eq1",
+          "unit_type": "inline_equation",
+          "text": "\\triangle ABC",
+          "parent_unit_id": "s1.q12",
+          "location": "stem",
+          "expression": "\\triangle ABC",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 3,
+          "char_end": 20
+        },
+        {
+          "unit_id": "s1.q12.eq2",
+          "unit_type": "inline_equation",
+          "text": "B = 60^{\\circ}",
+          "parent_unit_id": "s1.q12",
+          "location": "stem",
+          "expression": "B = 60^{\\circ}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 53,
+          "char_end": 71
+        },
+        {
+          "unit_id": "s1.q12.eq3",
+          "unit_type": "inline_equation",
+          "text": "b^{2} = \\frac{9}{4}ac",
+          "parent_unit_id": "s1.q12",
+          "location": "stem",
+          "expression": "b^{2} = \\frac{9}{4}ac",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 74,
+          "char_end": 99
+        },
+        {
+          "unit_id": "s1.q12.eq4",
+          "unit_type": "inline_equation",
+          "text": "\\sin A + \\sin C =",
+          "parent_unit_id": "s1.q12",
+          "location": "stem",
+          "expression": "\\sin A + \\sin C =",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 104,
+          "char_end": 125
+        },
+        {
+          "unit_id": "s1.q12.eq5",
+          "unit_type": "display_equation",
+          "text": "\\frac{3}{2} $ (B)  $ \\sqrt{2} $ (C)  $ \\frac{\\sqrt{7}}{2} $ (D)  $ \\frac{\\sqrt{3}}{2}",
+          "parent_unit_id": "s1.q12",
+          "location": "block[0]",
+          "expression": "\\frac{3}{2} $ (B)  $ \\sqrt{2} $ (C)  $ \\frac{\\sqrt{7}}{2} $ (D)  $ \\frac{\\sqrt{3}}{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 0,
+          "char_end": 89
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s1.q12.block1",
+          "unit_type": "choice",
+          "text": "$ \\frac{3}{2} $ (B)  $ \\sqrt{2} $ (C)  $ \\frac{\\sqrt{7}}{2} $ (D)  $ \\frac{\\sqrt{3}}{2} $",
+          "parent_unit_id": "s1.q12",
+          "location": "block[0]",
+          "label": "A"
+        }
+      ],
+      "source_question": {
+        "number": 12,
+        "stem": "记  $ \\triangle ABC $ 的内角 A, B, C 的对边分别为 a, b, c, 已知  $ B = 60^{\\circ} $,  $ b^{2} = \\frac{9}{4}ac $, 则  $ \\sin A + \\sin C = $ （）",
+        "blocks": [
+          {
+            "kind": "choice",
+            "text": "$ \\frac{3}{2} $ (B)  $ \\sqrt{2} $ (C)  $ \\frac{\\sqrt{7}}{2} $ (D)  $ \\frac{\\sqrt{3}}{2} $",
+            "label": "A",
+            "figure": null,
+            "follows_sub_question": null
+          }
+        ],
+        "_section_index": 0,
+        "_section_title": "一、单选题",
+        "_ordinal": 12,
+        "_unit_id": "s1.q12"
+      }
+    },
+    "s2.q1": {
+      "question": {
+        "unit_id": "s2.q1",
+        "unit_type": "question",
+        "text": "函数  $ f(x) = \\sin x - \\sqrt{3} \\cos x $ 在区间  $ [0, \\pi] $ 的最大值为 ___.",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 13,
+        "ordinal": 13,
+        "section": "二、填空题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s2.q1.eq1",
+          "unit_type": "inline_equation",
+          "text": "f(x) = \\sin x - \\sqrt{3} \\cos x",
+          "parent_unit_id": "s2.q1",
+          "location": "stem",
+          "expression": "f(x) = \\sin x - \\sqrt{3} \\cos x",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 4,
+          "char_end": 39
+        },
+        {
+          "unit_id": "s2.q1.eq2",
+          "unit_type": "inline_equation",
+          "text": "[0, \\pi]",
+          "parent_unit_id": "s2.q1",
+          "location": "stem",
+          "expression": "[0, \\pi]",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 45,
+          "char_end": 57
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 13,
+        "stem": "函数  $ f(x) = \\sin x - \\sqrt{3} \\cos x $ 在区间  $ [0, \\pi] $ 的最大值为 ___.",
+        "blocks": [],
+        "_section_index": 1,
+        "_section_title": "二、填空题",
+        "_ordinal": 13,
+        "_unit_id": "s2.q1"
+      }
+    },
+    "s2.q2": {
+      "question": {
+        "unit_id": "s2.q2",
+        "unit_type": "question",
+        "text": "已知圆台甲、乙的上底面半径均为  $ r_1 $，下底面半径均为  $ r_2 $，圆台甲、乙的母线长分别为  $ 2(r_2 - r_1) $， $ 3(r_2 - r_1) $，则圆台甲与乙的体积之比为___。",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 14,
+        "ordinal": 14,
+        "section": "二、填空题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s2.q2.eq1",
+          "unit_type": "inline_equation",
+          "text": "r_1",
+          "parent_unit_id": "s2.q2",
+          "location": "stem",
+          "expression": "r_1",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 17,
+          "char_end": 24
+        },
+        {
+          "unit_id": "s2.q2.eq2",
+          "unit_type": "inline_equation",
+          "text": "r_2",
+          "parent_unit_id": "s2.q2",
+          "location": "stem",
+          "expression": "r_2",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 34,
+          "char_end": 41
+        },
+        {
+          "unit_id": "s2.q2.eq3",
+          "unit_type": "inline_equation",
+          "text": "2(r_2 - r_1)",
+          "parent_unit_id": "s2.q2",
+          "location": "stem",
+          "expression": "2(r_2 - r_1)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 56,
+          "char_end": 72
+        },
+        {
+          "unit_id": "s2.q2.eq4",
+          "unit_type": "inline_equation",
+          "text": "3(r_2 - r_1)",
+          "parent_unit_id": "s2.q2",
+          "location": "stem",
+          "expression": "3(r_2 - r_1)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 74,
+          "char_end": 90
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 14,
+        "stem": "已知圆台甲、乙的上底面半径均为  $ r_1 $，下底面半径均为  $ r_2 $，圆台甲、乙的母线长分别为  $ 2(r_2 - r_1) $， $ 3(r_2 - r_1) $，则圆台甲与乙的体积之比为___。",
+        "blocks": [],
+        "_section_index": 1,
+        "_section_title": "二、填空题",
+        "_ordinal": 14,
+        "_unit_id": "s2.q2"
+      }
+    },
+    "s2.q3": {
+      "question": {
+        "unit_id": "s2.q3",
+        "unit_type": "question",
+        "text": "已知  $ a > 1 $ 且  $ \\frac{1}{\\log_8 a} - \\frac{1}{\\log_a 4} = -\\frac{5}{2} $，则  $ a = $___。",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 15,
+        "ordinal": 15,
+        "section": "二、填空题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s2.q3.eq1",
+          "unit_type": "inline_equation",
+          "text": "a > 1",
+          "parent_unit_id": "s2.q3",
+          "location": "stem",
+          "expression": "a > 1",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 4,
+          "char_end": 13
+        },
+        {
+          "unit_id": "s2.q3.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\frac{1}{\\log_8 a} - \\frac{1}{\\log_a 4} = -\\frac{5}{2}",
+          "parent_unit_id": "s2.q3",
+          "location": "stem",
+          "expression": "\\frac{1}{\\log_8 a} - \\frac{1}{\\log_a 4} = -\\frac{5}{2}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 17,
+          "char_end": 75
+        },
+        {
+          "unit_id": "s2.q3.eq3",
+          "unit_type": "inline_equation",
+          "text": "a =",
+          "parent_unit_id": "s2.q3",
+          "location": "stem",
+          "expression": "a =",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 79,
+          "char_end": 86
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 15,
+        "stem": "已知  $ a > 1 $ 且  $ \\frac{1}{\\log_8 a} - \\frac{1}{\\log_a 4} = -\\frac{5}{2} $，则  $ a = $___。",
+        "blocks": [],
+        "_section_index": 1,
+        "_section_title": "二、填空题",
+        "_ordinal": 15,
+        "_unit_id": "s2.q3"
+      }
+    },
+    "s2.q4": {
+      "question": {
+        "unit_id": "s2.q4",
+        "unit_type": "question",
+        "text": "当 x > 0 时，曲线  $ y = x^{3} - 3x $ 与曲线  $ y = -(x - 1)^{2} + a $ 有两个交点，则 a 的取值范围是 ___.",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 16,
+        "ordinal": 16,
+        "section": "二、填空题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s2.q4.eq1",
+          "unit_type": "inline_equation",
+          "text": "y = x^{3} - 3x",
+          "parent_unit_id": "s2.q4",
+          "location": "stem",
+          "expression": "y = x^{3} - 3x",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 14,
+          "char_end": 32
+        },
+        {
+          "unit_id": "s2.q4.eq2",
+          "unit_type": "inline_equation",
+          "text": "y = -(x - 1)^{2} + a",
+          "parent_unit_id": "s2.q4",
+          "location": "stem",
+          "expression": "y = -(x - 1)^{2} + a",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 38,
+          "char_end": 62
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 16,
+        "stem": "当 x > 0 时，曲线  $ y = x^{3} - 3x $ 与曲线  $ y = -(x - 1)^{2} + a $ 有两个交点，则 a 的取值范围是 ___.",
+        "blocks": [],
+        "_section_index": 1,
+        "_section_title": "二、填空题",
+        "_ordinal": 16,
+        "_unit_id": "s2.q4"
+      }
+    },
+    "s3.q1": {
+      "question": {
+        "unit_id": "s3.q1",
+        "unit_type": "question",
+        "text": "记  $ S_{n} $ 为等比数列  $ \\{a_{n}\\} $ 的前 n 项和，已知  $ 2S_{n}=3a_{n+1}-3 $.",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 17,
+        "ordinal": 17,
+        "section": "三、解答题"
+      },
+      "sub_questions": [
+        {
+          "unit_id": "s3.q1.sub1.1",
+          "unit_type": "sub_question",
+          "text": "求  $ \\{a_{n}\\} $ 的通项公式;",
+          "parent_unit_id": "s3.q1",
+          "location": "block[0]",
+          "label": "1",
+          "block_index": 0
+        },
+        {
+          "unit_id": "s3.q1.sub2.1",
+          "unit_type": "sub_question",
+          "text": "求数列  $ \\{S_{n}\\} $ 的前 n 项和.",
+          "parent_unit_id": "s3.q1",
+          "location": "block[1]",
+          "label": "2",
+          "block_index": 1
+        }
+      ],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s3.q1.eq1",
+          "unit_type": "inline_equation",
+          "text": "S_{n}",
+          "parent_unit_id": "s3.q1",
+          "location": "stem",
+          "expression": "S_{n}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 3,
+          "char_end": 12
+        },
+        {
+          "unit_id": "s3.q1.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\{a_{n}\\}",
+          "parent_unit_id": "s3.q1",
+          "location": "stem",
+          "expression": "\\{a_{n}\\}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 20,
+          "char_end": 33
+        },
+        {
+          "unit_id": "s3.q1.eq3",
+          "unit_type": "inline_equation",
+          "text": "2S_{n}=3a_{n+1}-3",
+          "parent_unit_id": "s3.q1",
+          "location": "stem",
+          "expression": "2S_{n}=3a_{n+1}-3",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 46,
+          "char_end": 67
+        },
+        {
+          "unit_id": "s3.q1.eq4",
+          "unit_type": "inline_equation",
+          "text": "\\{a_{n}\\}",
+          "parent_unit_id": "s3.q1.sub1.1",
+          "location": "block[0]",
+          "expression": "\\{a_{n}\\}",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q1.sub1.1",
+          "char_start": 3,
+          "char_end": 16
+        },
+        {
+          "unit_id": "s3.q1.eq5",
+          "unit_type": "inline_equation",
+          "text": "\\{S_{n}\\}",
+          "parent_unit_id": "s3.q1.sub2.1",
+          "location": "block[1]",
+          "expression": "\\{S_{n}\\}",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q1.sub2.1",
+          "char_start": 5,
+          "char_end": 18
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 17,
+        "stem": "记  $ S_{n} $ 为等比数列  $ \\{a_{n}\\} $ 的前 n 项和，已知  $ 2S_{n}=3a_{n+1}-3 $.",
+        "blocks": [
+          {
+            "kind": "sub_question",
+            "text": "求  $ \\{a_{n}\\} $ 的通项公式;",
+            "label": "1",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "sub_question",
+            "text": "求数列  $ \\{S_{n}\\} $ 的前 n 项和.",
+            "label": "2",
+            "figure": null,
+            "follows_sub_question": "2"
+          }
+        ],
+        "_section_index": 2,
+        "_section_title": "三、解答题",
+        "_ordinal": 17,
+        "_unit_id": "s3.q1"
+      }
+    },
+    "s3.q2": {
+      "question": {
+        "unit_id": "s3.q2",
+        "unit_type": "question",
+        "text": "某工厂进行生产线智能化升级改造. 升级改造后, 从该工厂甲、乙两个车间的产品中随机抽取 150 件进行检验, 数据如下:",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 18,
+        "ordinal": 18,
+        "section": "三、解答题"
+      },
+      "sub_questions": [
+        {
+          "unit_id": "s3.q2.sub1.1",
+          "unit_type": "sub_question",
+          "text": "填写如下列联表:",
+          "parent_unit_id": "s3.q2",
+          "location": "block[1]",
+          "label": "1",
+          "block_index": 1
+        },
+        {
+          "unit_id": "s3.q2.sub2.1",
+          "unit_type": "sub_question",
+          "text": "已知升级改造前该工厂产品的优级品率 p = 0.5. 设  $ \\overline{p} $ 为升级改造后抽取的 n 件产品的优级品率，如果  $ \\overline{p} > p + 1.65\\sqrt{\\frac{p(1 - p)}{n}} $，则认为该工厂产品的优级品率提高了。根据抽取的 150 件产品的数据，能否认为生产线智能化升级改造后，该工厂产品的优级品率提高了？ $ (\\sqrt{150} \\approx 12.247) $",
+          "parent_unit_id": "s3.q2",
+          "location": "block[4]",
+          "label": "2",
+          "block_index": 4
+        }
+      ],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s3.q2.eq1",
+          "unit_type": "inline_equation",
+          "text": "\\overline{p}",
+          "parent_unit_id": "s3.q2.sub2.1",
+          "location": "block[4]",
+          "expression": "\\overline{p}",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q2.sub2.1",
+          "char_start": 30,
+          "char_end": 46
+        },
+        {
+          "unit_id": "s3.q2.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\overline{p} > p + 1.65\\sqrt{\\frac{p(1 - p)}{n}}",
+          "parent_unit_id": "s3.q2.sub2.1",
+          "location": "block[4]",
+          "expression": "\\overline{p} > p + 1.65\\sqrt{\\frac{p(1 - p)}{n}}",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q2.sub2.1",
+          "char_start": 72,
+          "char_end": 124
+        },
+        {
+          "unit_id": "s3.q2.eq3",
+          "unit_type": "inline_equation",
+          "text": "(\\sqrt{150} \\approx 12.247)",
+          "parent_unit_id": "s3.q2.sub2.1",
+          "location": "block[4]",
+          "expression": "(\\sqrt{150} \\approx 12.247)",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q2.sub2.1",
+          "char_start": 190,
+          "char_end": 221
+        },
+        {
+          "unit_id": "s3.q2.eq4",
+          "unit_type": "inline_equation",
+          "text": "K^{2} = \\frac{n(ad - bc)^{2}}{(a + b)(c + d)(a + c)(b + d)}",
+          "parent_unit_id": "s3.q2.sub2.1",
+          "location": "block[5]",
+          "expression": "K^{2} = \\frac{n(ad - bc)^{2}}{(a + b)(c + d)(a + c)(b + d)}",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q2.sub2.1",
+          "char_start": 3,
+          "char_end": 66
+        },
+        {
+          "unit_id": "s3.q2.eq5",
+          "unit_type": "inline_equation",
+          "text": "\\frac{P(K^{2} \\geq k)}{k}",
+          "parent_unit_id": "s3.q2.sub2.1",
+          "location": "block[6]",
+          "expression": "\\frac{P(K^{2} \\geq k)}{k}",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q2.sub2.1",
+          "char_start": 0,
+          "char_end": 29
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s3.q2.table1",
+          "unit_type": "table",
+          "text": "<table>",
+          "parent_unit_id": "s3.q2",
+          "location": "block[0]",
+          "row_widths": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "unit_id": "s3.q2.table1.cell1",
+          "unit_type": "table_cell",
+          "text": "",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[0]",
+          "cell_index": 0
+        },
+        {
+          "unit_id": "s3.q2.table1.cell2",
+          "unit_type": "table_cell",
+          "text": "优级品",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[1]",
+          "cell_index": 1
+        },
+        {
+          "unit_id": "s3.q2.table1.cell3",
+          "unit_type": "table_cell",
+          "text": "合格品",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[2]",
+          "cell_index": 2
+        },
+        {
+          "unit_id": "s3.q2.table1.cell4",
+          "unit_type": "table_cell",
+          "text": "不合格品",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[3]",
+          "cell_index": 3
+        },
+        {
+          "unit_id": "s3.q2.table1.cell5",
+          "unit_type": "table_cell",
+          "text": "总计",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[4]",
+          "cell_index": 4
+        },
+        {
+          "unit_id": "s3.q2.table1.cell6",
+          "unit_type": "table_cell",
+          "text": "甲车间",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[5]",
+          "cell_index": 5
+        },
+        {
+          "unit_id": "s3.q2.table1.cell7",
+          "unit_type": "table_cell",
+          "text": "26",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[6]",
+          "cell_index": 6
+        },
+        {
+          "unit_id": "s3.q2.table1.cell8",
+          "unit_type": "table_cell",
+          "text": "24",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[7]",
+          "cell_index": 7
+        },
+        {
+          "unit_id": "s3.q2.table1.cell9",
+          "unit_type": "table_cell",
+          "text": "0",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[8]",
+          "cell_index": 8
+        },
+        {
+          "unit_id": "s3.q2.table1.cell10",
+          "unit_type": "table_cell",
+          "text": "50",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[9]",
+          "cell_index": 9
+        },
+        {
+          "unit_id": "s3.q2.table1.cell11",
+          "unit_type": "table_cell",
+          "text": "乙车间",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[10]",
+          "cell_index": 10
+        },
+        {
+          "unit_id": "s3.q2.table1.cell12",
+          "unit_type": "table_cell",
+          "text": "70",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[11]",
+          "cell_index": 11
+        },
+        {
+          "unit_id": "s3.q2.table1.cell13",
+          "unit_type": "table_cell",
+          "text": "28",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[12]",
+          "cell_index": 12
+        },
+        {
+          "unit_id": "s3.q2.table1.cell14",
+          "unit_type": "table_cell",
+          "text": "2",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[13]",
+          "cell_index": 13
+        },
+        {
+          "unit_id": "s3.q2.table1.cell15",
+          "unit_type": "table_cell",
+          "text": "100",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[14]",
+          "cell_index": 14
+        },
+        {
+          "unit_id": "s3.q2.table1.cell16",
+          "unit_type": "table_cell",
+          "text": "总计",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[15]",
+          "cell_index": 15
+        },
+        {
+          "unit_id": "s3.q2.table1.cell17",
+          "unit_type": "table_cell",
+          "text": "96",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[16]",
+          "cell_index": 16
+        },
+        {
+          "unit_id": "s3.q2.table1.cell18",
+          "unit_type": "table_cell",
+          "text": "52",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[17]",
+          "cell_index": 17
+        },
+        {
+          "unit_id": "s3.q2.table1.cell19",
+          "unit_type": "table_cell",
+          "text": "2",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[18]",
+          "cell_index": 18
+        },
+        {
+          "unit_id": "s3.q2.table1.cell20",
+          "unit_type": "table_cell",
+          "text": "150",
+          "parent_unit_id": "s3.q2.table1",
+          "location": "block[0].cell[19]",
+          "cell_index": 19
+        },
+        {
+          "unit_id": "s3.q2.table3",
+          "unit_type": "table",
+          "text": "<table>",
+          "parent_unit_id": "s3.q2",
+          "location": "block[2]",
+          "row_widths": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "unit_id": "s3.q2.table3.cell1",
+          "unit_type": "table_cell",
+          "text": "",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[0]",
+          "cell_index": 0
+        },
+        {
+          "unit_id": "s3.q2.table3.cell2",
+          "unit_type": "table_cell",
+          "text": "优级品",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[1]",
+          "cell_index": 1
+        },
+        {
+          "unit_id": "s3.q2.table3.cell3",
+          "unit_type": "table_cell",
+          "text": "非优级品",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[2]",
+          "cell_index": 2
+        },
+        {
+          "unit_id": "s3.q2.table3.cell4",
+          "unit_type": "table_cell",
+          "text": "甲车间",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[3]",
+          "cell_index": 3
+        },
+        {
+          "unit_id": "s3.q2.table3.cell5",
+          "unit_type": "table_cell",
+          "text": "",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[4]",
+          "cell_index": 4
+        },
+        {
+          "unit_id": "s3.q2.table3.cell6",
+          "unit_type": "table_cell",
+          "text": "",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[5]",
+          "cell_index": 5
+        },
+        {
+          "unit_id": "s3.q2.table3.cell7",
+          "unit_type": "table_cell",
+          "text": "乙车间",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[6]",
+          "cell_index": 6
+        },
+        {
+          "unit_id": "s3.q2.table3.cell8",
+          "unit_type": "table_cell",
+          "text": "",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[7]",
+          "cell_index": 7
+        },
+        {
+          "unit_id": "s3.q2.table3.cell9",
+          "unit_type": "table_cell",
+          "text": "",
+          "parent_unit_id": "s3.q2.table3",
+          "location": "block[2].cell[8]",
+          "cell_index": 8
+        },
+        {
+          "unit_id": "s3.q2.block4",
+          "unit_type": "text",
+          "text": "能否有 95% 的把握认为甲、乙两车间产品的优级品率存在差异？能否有 99% 的把握认为甲、乙两车间产品的优级品率存在差异？",
+          "parent_unit_id": "s3.q2",
+          "location": "block[3]"
+        },
+        {
+          "unit_id": "s3.q2.block6",
+          "unit_type": "text",
+          "text": "附： $ K^{2} = \\frac{n(ad - bc)^{2}}{(a + b)(c + d)(a + c)(b + d)} $",
+          "parent_unit_id": "s3.q2",
+          "location": "block[5]"
+        },
+        {
+          "unit_id": "s3.q2.block7",
+          "unit_type": "text",
+          "text": "$ \\frac{P(K^{2} \\geq k)}{k} $ | 0.050 0.010 0.001",
+          "parent_unit_id": "s3.q2",
+          "location": "block[6]"
+        }
+      ],
+      "source_question": {
+        "number": 18,
+        "stem": "某工厂进行生产线智能化升级改造. 升级改造后, 从该工厂甲、乙两个车间的产品中随机抽取 150 件进行检验, 数据如下:",
+        "blocks": [
+          {
+            "kind": "table",
+            "text": "<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>优级品</td><td style='text-align: center; word-wrap: break-word;'>合格品</td><td style='text-align: center; word-wrap: break-word;'>不合格品</td><td style='text-align: center; word-wrap: break-word;'>总计</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>甲车间</td><td style='text-align: center; word-wrap: break-word;'>26</td><td style='text-align: center; word-wrap: break-word;'>24</td><td style='text-align: center; word-wrap: break-word;'>0</td><td style='text-align: center; word-wrap: break-word;'>50</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>乙车间</td><td style='text-align: center; word-wrap: break-word;'>70</td><td style='text-align: center; word-wrap: break-word;'>28</td><td style='text-align: center; word-wrap: break-word;'>2</td><td style='text-align: center; word-wrap: break-word;'>100</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>总计</td><td style='text-align: center; word-wrap: break-word;'>96</td><td style='text-align: center; word-wrap: break-word;'>52</td><td style='text-align: center; word-wrap: break-word;'>2</td><td style='text-align: center; word-wrap: break-word;'>150</td></tr></table>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": null
+          },
+          {
+            "kind": "sub_question",
+            "text": "填写如下列联表:",
+            "label": "1",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "table",
+            "text": "<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>优级品</td><td style='text-align: center; word-wrap: break-word;'>非优级品</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>甲车间</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'></td></tr><tr><td style='text-align: center; word-wrap: break-word;'>乙车间</td><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'></td></tr></table>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "text",
+            "text": "能否有 95% 的把握认为甲、乙两车间产品的优级品率存在差异？能否有 99% 的把握认为甲、乙两车间产品的优级品率存在差异？",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "sub_question",
+            "text": "已知升级改造前该工厂产品的优级品率 p = 0.5. 设  $ \\overline{p} $ 为升级改造后抽取的 n 件产品的优级品率，如果  $ \\overline{p} > p + 1.65\\sqrt{\\frac{p(1 - p)}{n}} $，则认为该工厂产品的优级品率提高了。根据抽取的 150 件产品的数据，能否认为生产线智能化升级改造后，该工厂产品的优级品率提高了？ $ (\\sqrt{150} \\approx 12.247) $",
+            "label": "2",
+            "figure": null,
+            "follows_sub_question": "2"
+          },
+          {
+            "kind": "text",
+            "text": "附： $ K^{2} = \\frac{n(ad - bc)^{2}}{(a + b)(c + d)(a + c)(b + d)} $",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": "2"
+          },
+          {
+            "kind": "text",
+            "text": "$ \\frac{P(K^{2} \\geq k)}{k} $ | 0.050 0.010 0.001",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": "2"
+          }
+        ],
+        "_section_index": 2,
+        "_section_title": "三、解答题",
+        "_ordinal": 18,
+        "_unit_id": "s3.q2"
+      }
+    },
+    "s3.q3": {
+      "question": {
+        "unit_id": "s3.q3",
+        "unit_type": "question",
+        "text": "841 6.635 10.828",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 3,
+        "ordinal": 19,
+        "section": "三、解答题"
+      },
+      "sub_questions": [],
+      "display_equations": [],
+      "equations": [],
+      "content_units": [],
+      "source_question": {
+        "number": 3,
+        "stem": "841 6.635 10.828",
+        "blocks": [],
+        "_section_index": 2,
+        "_section_title": "三、解答题",
+        "_ordinal": 19,
+        "_unit_id": "s3.q3"
+      }
+    },
+    "s3.q4": {
+      "question": {
+        "unit_id": "s3.q4",
+        "unit_type": "question",
+        "text": "如图，在以 A, B, C, D, E, F 为顶点的五面体中，四边形 ABCD 与四边形 ADEF 均为等腰梯形，EF // AD, BC // AD, AD = 4, AB = BC = EF = 2, ED =  $ \\sqrt{10} $, FB = 2 $ \\sqrt{3} $, M 为 AD 的中点.",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 19,
+        "ordinal": 20,
+        "section": "三、解答题"
+      },
+      "sub_questions": [
+        {
+          "unit_id": "s3.q4.sub1.1",
+          "unit_type": "sub_question",
+          "text": "证明：BM∥平面CDE；",
+          "parent_unit_id": "s3.q4",
+          "location": "block[0]",
+          "label": "1",
+          "block_index": 0
+        },
+        {
+          "unit_id": "s3.q4.sub2.1",
+          "unit_type": "sub_question",
+          "text": "求 M 到平面 FAB 的距离.",
+          "parent_unit_id": "s3.q4",
+          "location": "block[1]",
+          "label": "2",
+          "block_index": 1
+        }
+      ],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s3.q4.eq1",
+          "unit_type": "inline_equation",
+          "text": "\\sqrt{10}",
+          "parent_unit_id": "s3.q4",
+          "location": "stem",
+          "expression": "\\sqrt{10}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 110,
+          "char_end": 123
+        },
+        {
+          "unit_id": "s3.q4.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\sqrt{3}",
+          "parent_unit_id": "s3.q4",
+          "location": "stem",
+          "expression": "\\sqrt{3}",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 132,
+          "char_end": 144
+        }
+      ],
+      "content_units": [
+        {
+          "unit_id": "s3.q4.block3",
+          "unit_type": "text",
+          "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_2059_1248_2291_1465.jpg\" alt=\"Image\" width=\"9%\" /></div>",
+          "parent_unit_id": "s3.q4",
+          "location": "block[2]"
+        }
+      ],
+      "source_question": {
+        "number": 19,
+        "stem": "如图，在以 A, B, C, D, E, F 为顶点的五面体中，四边形 ABCD 与四边形 ADEF 均为等腰梯形，EF // AD, BC // AD, AD = 4, AB = BC = EF = 2, ED =  $ \\sqrt{10} $, FB = 2 $ \\sqrt{3} $, M 为 AD 的中点.",
+        "blocks": [
+          {
+            "kind": "sub_question",
+            "text": "证明：BM∥平面CDE；",
+            "label": "1",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "sub_question",
+            "text": "求 M 到平面 FAB 的距离.",
+            "label": "2",
+            "figure": null,
+            "follows_sub_question": "2"
+          },
+          {
+            "kind": "text",
+            "text": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_2059_1248_2291_1465.jpg\" alt=\"Image\" width=\"9%\" /></div>",
+            "label": "",
+            "figure": null,
+            "follows_sub_question": "2"
+          }
+        ],
+        "_section_index": 2,
+        "_section_title": "三、解答题",
+        "_ordinal": 20,
+        "_unit_id": "s3.q4"
+      }
+    },
+    "s3.q5": {
+      "question": {
+        "unit_id": "s3.q5",
+        "unit_type": "question",
+        "text": "已知函数  $ f(x) = a(x - 1) - \\ln x + 1 $.",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 20,
+        "ordinal": 21,
+        "section": "三、解答题"
+      },
+      "sub_questions": [
+        {
+          "unit_id": "s3.q5.sub1.1",
+          "unit_type": "sub_question",
+          "text": "讨论  $ f(x) $ 的单调性;",
+          "parent_unit_id": "s3.q5",
+          "location": "block[0]",
+          "label": "1",
+          "block_index": 0
+        },
+        {
+          "unit_id": "s3.q5.sub2.1",
+          "unit_type": "sub_question",
+          "text": "设  $ a \\leqslant 2 $，证明：当 x > 1 时， $ f(x) < \\mathrm{e}^{x-1} $.",
+          "parent_unit_id": "s3.q5",
+          "location": "block[1]",
+          "label": "2",
+          "block_index": 1
+        }
+      ],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s3.q5.eq1",
+          "unit_type": "inline_equation",
+          "text": "f(x) = a(x - 1) - \\ln x + 1",
+          "parent_unit_id": "s3.q5",
+          "location": "stem",
+          "expression": "f(x) = a(x - 1) - \\ln x + 1",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 6,
+          "char_end": 37
+        },
+        {
+          "unit_id": "s3.q5.eq2",
+          "unit_type": "inline_equation",
+          "text": "f(x)",
+          "parent_unit_id": "s3.q5.sub1.1",
+          "location": "block[0]",
+          "expression": "f(x)",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q5.sub1.1",
+          "char_start": 4,
+          "char_end": 12
+        },
+        {
+          "unit_id": "s3.q5.eq3",
+          "unit_type": "inline_equation",
+          "text": "a \\leqslant 2",
+          "parent_unit_id": "s3.q5.sub2.1",
+          "location": "block[1]",
+          "expression": "a \\leqslant 2",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q5.sub2.1",
+          "char_start": 3,
+          "char_end": 20
+        },
+        {
+          "unit_id": "s3.q5.eq4",
+          "unit_type": "inline_equation",
+          "text": "f(x) < \\mathrm{e}^{x-1}",
+          "parent_unit_id": "s3.q5.sub2.1",
+          "location": "block[1]",
+          "expression": "f(x) < \\mathrm{e}^{x-1}",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q5.sub2.1",
+          "char_start": 35,
+          "char_end": 62
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 20,
+        "stem": "已知函数  $ f(x) = a(x - 1) - \\ln x + 1 $.",
+        "blocks": [
+          {
+            "kind": "sub_question",
+            "text": "讨论  $ f(x) $ 的单调性;",
+            "label": "1",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "sub_question",
+            "text": "设  $ a \\leqslant 2 $，证明：当 x > 1 时， $ f(x) < \\mathrm{e}^{x-1} $.",
+            "label": "2",
+            "figure": null,
+            "follows_sub_question": "2"
+          }
+        ],
+        "_section_index": 2,
+        "_section_title": "三、解答题",
+        "_ordinal": 21,
+        "_unit_id": "s3.q5"
+      }
+    },
+    "s3.q6": {
+      "question": {
+        "unit_id": "s3.q6",
+        "unit_type": "question",
+        "text": "设椭圆 C:  $ \\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1 $ (a > b > 0) 的右焦点为 F, 点 M $ \\left(1,\\frac{3}{2}\\right) $ 在 C 上, 且 MF  $ \\perp $ x 轴.",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 21,
+        "ordinal": 22,
+        "section": "三、解答题"
+      },
+      "sub_questions": [
+        {
+          "unit_id": "s3.q6.sub1.1",
+          "unit_type": "sub_question",
+          "text": "求 C 的方程;",
+          "parent_unit_id": "s3.q6",
+          "location": "block[0]",
+          "label": "1",
+          "block_index": 0
+        },
+        {
+          "unit_id": "s3.q6.sub2.1",
+          "unit_type": "sub_question",
+          "text": "过点  $ P(4,0) $ 的直线交 C 于 A, B 两点，N 为线段 FP 的中点，直线 NB 交直线 MF 于点 Q，证明： $ AQ \\perp y $ 轴.",
+          "parent_unit_id": "s3.q6",
+          "location": "block[1]",
+          "label": "2",
+          "block_index": 1
+        }
+      ],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s3.q6.eq1",
+          "unit_type": "inline_equation",
+          "text": "\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1",
+          "parent_unit_id": "s3.q6",
+          "location": "stem",
+          "expression": "\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 8,
+          "char_end": 53
+        },
+        {
+          "unit_id": "s3.q6.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\left(1,\\frac{3}{2}\\right)",
+          "parent_unit_id": "s3.q6",
+          "location": "stem",
+          "expression": "\\left(1,\\frac{3}{2}\\right)",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 79,
+          "char_end": 109
+        },
+        {
+          "unit_id": "s3.q6.eq3",
+          "unit_type": "inline_equation",
+          "text": "\\perp",
+          "parent_unit_id": "s3.q6",
+          "location": "stem",
+          "expression": "\\perp",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 123,
+          "char_end": 132
+        },
+        {
+          "unit_id": "s3.q6.eq4",
+          "unit_type": "inline_equation",
+          "text": "P(4,0)",
+          "parent_unit_id": "s3.q6.sub2.1",
+          "location": "block[1]",
+          "expression": "P(4,0)",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q6.sub2.1",
+          "char_start": 4,
+          "char_end": 14
+        },
+        {
+          "unit_id": "s3.q6.eq5",
+          "unit_type": "inline_equation",
+          "text": "AQ \\perp y",
+          "parent_unit_id": "s3.q6.sub2.1",
+          "location": "block[1]",
+          "expression": "AQ \\perp y",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q6.sub2.1",
+          "char_start": 67,
+          "char_end": 81
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 21,
+        "stem": "设椭圆 C:  $ \\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1 $ (a > b > 0) 的右焦点为 F, 点 M $ \\left(1,\\frac{3}{2}\\right) $ 在 C 上, 且 MF  $ \\perp $ x 轴.",
+        "blocks": [
+          {
+            "kind": "sub_question",
+            "text": "求 C 的方程;",
+            "label": "1",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "sub_question",
+            "text": "过点  $ P(4,0) $ 的直线交 C 于 A, B 两点，N 为线段 FP 的中点，直线 NB 交直线 MF 于点 Q，证明： $ AQ \\perp y $ 轴.",
+            "label": "2",
+            "figure": null,
+            "follows_sub_question": "2"
+          }
+        ],
+        "_section_index": 2,
+        "_section_title": "三、解答题",
+        "_ordinal": 22,
+        "_unit_id": "s3.q6"
+      }
+    },
+    "s3.q7": {
+      "question": {
+        "unit_id": "s3.q7",
+        "unit_type": "question",
+        "text": "在直角坐标系 xOy 中，以坐标原点为极点，x 轴正半轴为极轴建立极坐标系，曲线 C 的极坐标方程为  $ \\rho = \\rho \\cos \\theta + 1 $.",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 22,
+        "ordinal": 23,
+        "section": "三、解答题"
+      },
+      "sub_questions": [
+        {
+          "unit_id": "s3.q7.sub1.1",
+          "unit_type": "sub_question",
+          "text": "写出 C 的直角坐标方程;",
+          "parent_unit_id": "s3.q7",
+          "location": "block[0]",
+          "label": "1",
+          "block_index": 0
+        },
+        {
+          "unit_id": "s3.q7.sub2.1",
+          "unit_type": "sub_question",
+          "text": "设直线 l:  $ \\begin{cases}x=t,\\\\y=t+a\\end{cases} $ (t 为参数)，若 C 与 l 相交于 A, B 两点，且 |AB|=2，求 a.",
+          "parent_unit_id": "s3.q7",
+          "location": "block[1]",
+          "label": "2",
+          "block_index": 1
+        }
+      ],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s3.q7.eq1",
+          "unit_type": "inline_equation",
+          "text": "\\rho = \\rho \\cos \\theta + 1",
+          "parent_unit_id": "s3.q7",
+          "location": "stem",
+          "expression": "\\rho = \\rho \\cos \\theta + 1",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 52,
+          "char_end": 83
+        },
+        {
+          "unit_id": "s3.q7.eq2",
+          "unit_type": "inline_equation",
+          "text": "\\begin{cases}x=t,\\\\y=t+a\\end{cases}",
+          "parent_unit_id": "s3.q7.sub2.1",
+          "location": "block[1]",
+          "expression": "\\begin{cases}x=t,\\\\y=t+a\\end{cases}",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q7.sub2.1",
+          "char_start": 8,
+          "char_end": 47
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 22,
+        "stem": "在直角坐标系 xOy 中，以坐标原点为极点，x 轴正半轴为极轴建立极坐标系，曲线 C 的极坐标方程为  $ \\rho = \\rho \\cos \\theta + 1 $.",
+        "blocks": [
+          {
+            "kind": "sub_question",
+            "text": "写出 C 的直角坐标方程;",
+            "label": "1",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "sub_question",
+            "text": "设直线 l:  $ \\begin{cases}x=t,\\\\y=t+a\\end{cases} $ (t 为参数)，若 C 与 l 相交于 A, B 两点，且 |AB|=2，求 a.",
+            "label": "2",
+            "figure": null,
+            "follows_sub_question": "2"
+          }
+        ],
+        "_section_index": 2,
+        "_section_title": "三、解答题",
+        "_ordinal": 23,
+        "_unit_id": "s3.q7"
+      }
+    },
+    "s3.q8": {
+      "question": {
+        "unit_id": "s3.q8",
+        "unit_type": "question",
+        "text": "已知实数 a, b 满足  $ a + b \\geqslant 3 $.",
+        "parent_unit_id": null,
+        "location": null,
+        "number": 23,
+        "ordinal": 24,
+        "section": "三、解答题"
+      },
+      "sub_questions": [
+        {
+          "unit_id": "s3.q8.sub1.1",
+          "unit_type": "sub_question",
+          "text": "证明： $ 2a^{2}+2b^{2}>a+b; $",
+          "parent_unit_id": "s3.q8",
+          "location": "block[0]",
+          "label": "1",
+          "block_index": 0
+        },
+        {
+          "unit_id": "s3.q8.sub2.1",
+          "unit_type": "sub_question",
+          "text": "证明： $ \\left|a-2b^{2}\\right|+\\left|b-2a^{2}\\right|\\geqslant6 $",
+          "parent_unit_id": "s3.q8",
+          "location": "block[1]",
+          "label": "2",
+          "block_index": 1
+        }
+      ],
+      "display_equations": [],
+      "equations": [
+        {
+          "unit_id": "s3.q8.eq1",
+          "unit_type": "inline_equation",
+          "text": "a + b \\geqslant 3",
+          "parent_unit_id": "s3.q8",
+          "location": "stem",
+          "expression": "a + b \\geqslant 3",
+          "delimiter": "$",
+          "parent_subquestion_id": null,
+          "char_start": 14,
+          "char_end": 35
+        },
+        {
+          "unit_id": "s3.q8.eq2",
+          "unit_type": "inline_equation",
+          "text": "2a^{2}+2b^{2}>a+b;",
+          "parent_unit_id": "s3.q8.sub1.1",
+          "location": "block[0]",
+          "expression": "2a^{2}+2b^{2}>a+b;",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q8.sub1.1",
+          "char_start": 4,
+          "char_end": 26
+        },
+        {
+          "unit_id": "s3.q8.eq3",
+          "unit_type": "inline_equation",
+          "text": "\\left|a-2b^{2}\\right|+\\left|b-2a^{2}\\right|\\geqslant6",
+          "parent_unit_id": "s3.q8.sub2.1",
+          "location": "block[1]",
+          "expression": "\\left|a-2b^{2}\\right|+\\left|b-2a^{2}\\right|\\geqslant6",
+          "delimiter": "$",
+          "parent_subquestion_id": "s3.q8.sub2.1",
+          "char_start": 4,
+          "char_end": 61
+        }
+      ],
+      "content_units": [],
+      "source_question": {
+        "number": 23,
+        "stem": "已知实数 a, b 满足  $ a + b \\geqslant 3 $.",
+        "blocks": [
+          {
+            "kind": "sub_question",
+            "text": "证明： $ 2a^{2}+2b^{2}>a+b; $",
+            "label": "1",
+            "figure": null,
+            "follows_sub_question": "1"
+          },
+          {
+            "kind": "sub_question",
+            "text": "证明： $ \\left|a-2b^{2}\\right|+\\left|b-2a^{2}\\right|\\geqslant6 $",
+            "label": "2",
+            "figure": null,
+            "follows_sub_question": "2"
+          }
+        ],
+        "_section_index": 2,
+        "_section_title": "三、解答题",
+        "_ordinal": 24,
+        "_unit_id": "s3.q8"
+      }
+    }
+  }
+}

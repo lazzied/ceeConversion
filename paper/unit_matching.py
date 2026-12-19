@@ -57,7 +57,7 @@ class AlignmentResultBuilder:
             } else "unmatched",
             used_parent_fallback=bool(parent_fallback and operation == AlignmentOperation.MATCH.value),
             similarity_backend=SIMILARITY_BACKEND,
-            count_in_metrics=unit["unit_type"] not in {"display_equation", "figure", "table", "table_cell"},
+            count_in_metrics=unit["unit_type"] not in {"inline_equation", "display_equation", "figure", "table", "table_cell"},
             excluded=operation != AlignmentOperation.MATCH.value,
         )
 
@@ -148,7 +148,11 @@ class BlockSimilarity:
         if same_labeled_kind:
             return 1.0
         if "figure" in {ocr["unit_type"], gold["unit_type"]}:
-            return float(ocr["unit_type"] == gold["unit_type"] and ocr.get("text") == gold.get("text"))
+            if ocr["unit_type"] != gold["unit_type"]:
+                return 0.0
+            # OCR and reference image paths are source-specific. Pair figures by
+            # their block position within the already matched question instead.
+            return 1.0 if ocr.get("location") == gold.get("location") else 0.9
         if "table_cell" in {ocr["unit_type"], gold["unit_type"]} and ocr.get("cell_index") != gold.get("cell_index"):
             return 0.0
         return similarity(ocr.get("text", ""), gold.get("text", ""))
@@ -174,7 +178,7 @@ def _unmatched_question_units(group):
         return []
     descendants = [unit for unit in group["content_units"]
                    if unit["unit_type"] not in {"question", "sub_question"}]
-    return [group["question"], *group["sub_questions"], *group["display_equations"], *descendants]
+    return [group["question"], *group["sub_questions"], *group["equations"], *descendants]
 
 
 class UnitAligner:
@@ -220,7 +224,7 @@ class UnitAligner:
             )
             rows.extend(sub_rows)
             rows.extend(self.equations.align(
-                ocr_group["display_equations"], gold_group["display_equations"], sub_map, min_similarity,
+                ocr_group["equations"], gold_group["equations"], sub_map, min_similarity,
             ))
             rows.extend(self.blocks.align(ocr_group, gold_group, min_similarity))
         return [row.to_dict() if isinstance(row, UnitAlignment) else row for row in rows]

@@ -1,0 +1,31 @@
+{
+  "document": "exam",
+  "alignment": {
+    "precision": 0.961702,
+    "recall": 0.773973,
+    "f1": 0.857685,
+    "matched_pairs": 226,
+    "ocr_only_units": 7,
+    "reference_only_units": 64
+  },
+  "text": {
+    "cer": 0.024286,
+    "substitutions": 5,
+    "insertions": 1,
+    "deletions": 11
+  },
+  "math": {
+    "matched": 116,
+    "expression_errors": 7,
+    "missing": 61,
+    "extra": 3,
+    "ast_exact_match_rate": 0.943089,
+    "symbolic_equivalence_rate": 0.943089,
+    "text_cer": 0.037012
+  },
+  "structure": {
+    "reading_order_accuracy": 0.986301,
+    "question_accuracy": 0.956522,
+    "structural_error_rate": 0.058219
+  }
+}
